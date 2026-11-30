@@ -77,6 +77,11 @@
       "permanent": false
     },
     {
+      "source": "/fieldops",
+      "destination": "/pages/fieldops.html",
+      "permanent": false
+    },
+    {
       "source": "/cardsense",
       "destination": "/pages/cardsense.html",
       "permanent": false
