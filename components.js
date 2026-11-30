@@ -1,112 +1,186 @@
 /* =====================================================
-   BC TEAM — COMPONENTS.JS
-   Shared nav, footer, exit intent, scroll behaviour
+   BC TEAM — COMPONENTS.JS v3.0
+   Shared Mega-Nav, Unified Footer, Global 1-Step Booking Modal,
+   Automatic Contextual Blog Conversion Engine & Tracking
    ===================================================== */
 
-const BOOK_PAGE  = 'https://www.bcteam1.com/pages/book.html';              // general booking page (all sessions)
-const BOOK_URL   = BOOK_PAGE + '?session=rap#booking-embed';                // RAP demo, preselected
-const PHONE_DISPLAY = '+1 (226) 747-7679';
-const PHONE_TEL     = 'tel:+12267477679';
-const EMAIL         = 'bc@bcteam1.com';
+const BOOK_PAGE          = 'https://www.bcteam1.com/pages/book.html';
+const BOOK_URL           = BOOK_PAGE + '?session=rap#booking-embed';
+const MS_BOOKING_DEFAULT = 'https://outlook.office.com/book/TheBCTeam@bcteam1.com/';
+const MS_BOOKING_RAP     = 'https://outlook.office.com/book/RAPDemo@bcteam1.com/s/oJIITW3tvU6B_Uprrd6WAA2';
+const PHONE_DISPLAY      = '+1 (226) 747-7679';
+const PHONE_TEL          = 'tel:+12267477679';
+const EMAIL              = 'bc@bcteam1.com';
 
-// ── Replace these keys before launch ─────────────────
-const W3F_KEY_CONTACT  = '03a2b70c-6628-409d-9379-ba9129baec1d';   // web3forms.com → bc@bcteam1.com
-const W3F_KEY_SCORECARD= '03a2b70c-6628-409d-9379-ba9129baec1d';  // same account, second form key
-const W3F_KEY_EXIT     = '03a2b70c-6628-409d-9379-ba9129baec1d';       // same account, third form key
+const W3F_KEY_CONTACT   = '03a2b70c-6628-409d-9379-ba9129baec1d';
+const W3F_KEY_SCORECARD = '03a2b70c-6628-409d-9379-ba9129baec1d';
+const W3F_KEY_EXIT      = '03a2b70c-6628-409d-9379-ba9129baec1d';
 
-// ── Analytics IDs — fill in after account setup ──────
-const GA4_ID       = 'G-EXRX216X97';   // Google Analytics 4
-const CLARITY_ID   = 'x7l87wky7t';     // Microsoft Clarity project ID
-const LI_PARTNER   = '9501580';        // LinkedIn Insight Tag partner ID
+const GA4_ID     = 'G-EXRX216X97';
+const CLARITY_ID = 'x7l87wky7t';
+const LI_PARTNER = '9501580';
 
-// ── EmailJS — AR Checklist auto-reply ────────────────
 const EJS_PUBLIC_KEY  = 'ZqFO5H0lbSToPETig';
 const EJS_SERVICE_ID  = 'service_cs9ljml';
 const EJS_TEMPLATE_ID = 'template_3gybczo';
-const CHECKLIST_URL   = 'https://bcteam1.com/assets/ar-checklist.pdf';
+const CHECKLIST_URL   = 'https://www.bcteam1.com/assets/ar-checklist.pdf';
 
-// =====================================================
+/* ── 1. V3.0 ENTERPRISE MEGA-NAVBAR ────────────────────── */
+(function ensureV3Fonts() {
+  if (typeof document === 'undefined' || !document.head) return;
+  if (!Array.from(document.querySelectorAll('link[href*="fonts.googleapis.com"]')).some(l => l.href.includes('Plus+Jakarta+Sans'))) {
+    const link = document.createElement('link');
+    link.rel = 'stylesheet';
+    link.href = 'https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap';
+    document.head.appendChild(link);
+  }
+})();
 
 function renderNavbar(activePage) {
-  const pages = [
-    { href: '/index.html',                  label: 'Home',     id: 'home' },
-    { href: '/pages/rap.html',              label: 'RAP',      id: 'rap' },
-    {
-      href: '/pages/services.html', label: 'Services', id: 'services',
-      dropdown: [
-        { href: '/pages/bc-implementation.html', label: '🏗️  BC Implementation' },
-        { href: '/pages/bc-rescue-audit.html',   label: '🚑  BC Rescue Audit' },
-        { href: '/pages/bc-optimization.html',   label: '⚙️  BC Optimization' },
-      ]
-    },
-    { href: '/pages/about.html',            label: 'About',    id: 'about' },
-    { href: '/pages/contact.html',          label: 'Contact',  id: 'contact' },
-    { href: '/pages/blog.html',              label: 'Blog',     id: 'blog' },
-  ];
+  const mount = document.getElementById('navbar-placeholder');
+  if (!mount) return;
 
-  const linksHTML = pages.map(p => {
-    const isActive = p.id === activePage;
-    const activeClass = isActive ? ' class="active"' : '';
-    if (p.dropdown) {
-      const items = p.dropdown.map(d => `<li><a href="${d.href}">${d.label}</a></li>`).join('');
-      return `<li><a href="${p.href}"${activeClass}>${p.label} ▾</a><ul class="dropdown">${items}</ul></li>`;
-    }
-    return `<li><a href="${p.href}"${activeClass}>${p.label}</a></li>`;
-  }).join('');
+  // Hide legacy alert banner so v3 mega-navbar stays single-bar sticky at top: 0
+  document.querySelectorAll('.bc-alert-banner').forEach(el => { el.style.display = 'none'; });
 
-  const mobileLinks = pages.map(p => {
-    let html = `<a href="${p.href}">${p.label}</a>`;
-    if (p.dropdown) {
-      html += p.dropdown.map(d => `<a href="${d.href}" style="padding-left:28px;font-size:13px;opacity:0.75;">↳ ${d.label.replace(/[🏗️🚑⚙️]\s*/g,'')}</a>`).join('');
-    }
-    return html;
-  }).join('');
+  const isApps = activePage === 'rap' || activePage === 'cardsense' || activePage === 'apps';
+  const isIaaS = activePage === 'iaas';
+  const isServices = activePage === 'services';
 
-  document.getElementById('navbar-placeholder').innerHTML = `
-    <nav class="navbar" id="main-nav">
-      <div class="navbar-inner">
-        <a href="/index.html" class="navbar-logo">
-          <img src="/assets/logo-icon.png" alt="BC Team" style="height:40px;width:auto;display:block;">
-          <span>BC TEAM</span>
+  mount.innerHTML = `
+    <nav class="v3-navbar" id="main-nav">
+      <div class="v3-nav-inner">
+        <a href="/index.html" class="v3-brand">
+          <img src="/assets/logo-icon.png" alt="BC Team Logo">
+          <div class="v3-brand-wordmark">
+            <span>BC TEAM</span>
+            <span class="v3-brand-sub">AppSource ISV &amp; Architecture</span>
+          </div>
         </a>
-        <ul class="nav-links">${linksHTML}</ul>
-        <div class="navbar-right">
-          <a href="${PHONE_TEL}" class="navbar-phone">${PHONE_DISPLAY}</a>
-          <a href="${BOOK_PAGE}" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Book a Call</a>
+
+        <ul class="v3-nav-links">
+          <li id="v3-drop-apps">
+            <button type="button" class="v3-nav-drop-btn${isApps ? ' active' : ''}" onclick="document.getElementById('v3-drop-apps').classList.toggle('open')">
+              BC Apps ▾
+            </button>
+            <div class="v3-mega-menu">
+              <div class="v3-mega-panel">
+                <a href="/pages/rap.html" class="v3-mega-item">
+                  <div class="v3-mega-top"><span>RAP — Autonomous AR</span><span class="v3-mega-price">$539/mo</span></div>
+                  <div class="v3-mega-desc">Automated AR statements, aging escalations &amp; 90-day cashflow predictor inside BC.</div>
+                </a>
+                <a href="/pages/cardsense.html" class="v3-mega-item">
+                  <div class="v3-mega-top"><span>CardSense &amp; EZ Bank Rec</span><span class="v3-mega-price">$149/mo</span></div>
+                  <div class="v3-mega-desc">Polarity-inverted corporate cards, 4-tier auto-GL coding &amp; classic zero-variance bank rec.</div>
+                </a>
+                <a href="/pages/cardsense.html#agent-docs" class="v3-mega-item">
+                  <div class="v3-mega-top"><span>TMC Agent Docs (AI AP)</span><span class="v3-mega-price">$249/mo</span></div>
+                  <div class="v3-mega-desc">Monitors payables@ inbox, auto-builds BC POs &amp; AP invoices across custom 50000+ fields.</div>
+                </a>
+                <a href="/pages/cardsense.html#tmc-dms" class="v3-mega-item">
+                  <div class="v3-mega-top"><span>TMC DMS (SharePoint)</span><span class="v3-mega-price">$199/mo</span></div>
+                  <div class="v3-mega-desc">Expandable BC folder tree with standardized PO/PackSlip/Invoice PDFs in M365.</div>
+                </a>
+              </div>
+            </div>
+          </li>
+
+          <li>
+            <a href="/pages/iaas.html"${isIaaS ? ' class="active"' : ''}>
+              IaaS ($2.5k/mo) <span class="v3-pill-new">New</span>
+            </a>
+          </li>
+
+          <li id="v3-drop-services">
+            <button type="button" class="v3-nav-drop-btn${isServices ? ' active' : ''}" onclick="document.getElementById('v3-drop-services').classList.toggle('open')">
+              Services &amp; Rescue ▾
+            </button>
+            <div class="v3-mega-menu">
+              <div class="v3-mega-panel single-col">
+                <a href="/pages/bc-rescue-audit.html" class="v3-mega-item">
+                  <div class="v3-mega-top"><span>🚑 48-Hr Foundation Audit</span><span class="v3-mega-price">$2,997</span></div>
+                  <div class="v3-mega-desc">Root-cause COA, Dimension &amp; Subledger scorecard. 100% credited toward Rescue or IaaS.</div>
+                </a>
+                <a href="/pages/bc-implementation.html" class="v3-mega-item">
+                  <div class="v3-mega-top"><span>🏗️ BC Implementation</span></div>
+                  <div class="v3-mega-desc">Senior-led Business Central architecture &amp; migration from QuickBooks, GP, Sage, or NAV.</div>
+                </a>
+                <a href="/pages/bc-optimization.html" class="v3-mega-item">
+                  <div class="v3-mega-top"><span>⚙️ BC Optimization</span></div>
+                  <div class="v3-mega-desc">Eliminate Excel workarounds, speed up month-end close &amp; tune slow BC environments.</div>
+                </a>
+                <a href="/pages/services.html" class="v3-mega-item">
+                  <div class="v3-mega-top"><span>All Consulting Services →</span></div>
+                  <div class="v3-mega-desc">Compare IaaS, Rescue Sprints, Implementations &amp; Optimization.</div>
+                </a>
+              </div>
+            </div>
+          </li>
+
+          <li><a href="/index.html#roi-calc">ROI Calculator</a></li>
+          <li><a href="/pages/blog.html"${activePage === 'blog' ? ' class="active"' : ''}>Blog</a></li>
+          <li><a href="/pages/about.html"${activePage === 'about' ? ' class="active"' : ''}>About</a></li>
+        </ul>
+
+        <div class="v3-nav-actions">
+          <a href="/index.html#roi-calc" class="v3-btn v3-btn-secondary v3-btn-sm v3-nav-secondary-cta">60-Sec Cash Audit</a>
+          <button type="button" class="v3-btn v3-btn-primary v3-btn-sm" onclick="openBookingModal('15-Min Live BC Screen-Share', 'rap')">15-Min BC Demo →</button>
+          <button type="button" class="v3-mobile-btn" onclick="toggleMobile()" aria-label="Toggle menu" aria-expanded="false">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+              <line x1="3" y1="6" x2="21" y2="6"/>
+              <line x1="3" y1="12" x2="21" y2="12"/>
+              <line x1="3" y1="18" x2="21" y2="18"/>
+            </svg>
+          </button>
         </div>
-        <button class="mobile-btn" onclick="toggleMobile()" aria-label="Toggle menu" aria-expanded="false">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
-            <line x1="3" y1="6"  x2="21" y2="6"/>
-            <line x1="3" y1="12" x2="21" y2="12"/>
-            <line x1="3" y1="18" x2="21" y2="18"/>
-          </svg>
-        </button>
       </div>
-      <div class="mobile-nav" id="mobile-nav" aria-hidden="true">
-        ${mobileLinks}
-        <a href="${PHONE_TEL}" style="color:var(--blue);">${PHONE_DISPLAY}</a>
-        <a href="${BOOK_PAGE}" target="_blank" rel="noopener" class="btn btn-primary" style="margin-top:12px;text-align:center;border-bottom:none;">Book a Call</a>
+
+      <div class="v3-mobile-drawer" id="mobile-nav" aria-hidden="true">
+        <a href="/pages/rap.html"><span>RAP — Autonomous AR</span><span class="v3-mega-price">$539/mo</span></a>
+        <a href="/pages/cardsense.html"><span>CardSense &amp; EZ Bank Rec</span><span class="v3-mega-price">$149/mo</span></a>
+        <a href="/pages/cardsense.html#agent-docs"><span>TMC Agent Docs &amp; DMS</span><span class="v3-mega-price">$199+/mo</span></a>
+        <a href="/pages/iaas.html"><span>IaaS — Subscription BC Implementation</span><span class="v3-pill-new">$2.5k/mo</span></a>
+        <a href="/pages/bc-rescue-audit.html"><span>48-Hr BC Foundation Audit</span><span class="v3-mega-price">$2,997</span></a>
+        <a href="/pages/services.html"><span>All BC Consulting Services</span><span>→</span></a>
+        <a href="/index.html#roi-calc"><span>CFO Cash &amp; ROI Calculator</span><span>→</span></a>
+        <a href="/pages/blog.html"><span>BC Articles &amp; Guides</span><span>→</span></a>
+        <a href="/pages/about.html"><span>About Taylor McEachnie</span><span>→</span></a>
+        <a href="/pages/contact.html"><span>Contact (${PHONE_DISPLAY})</span><span>→</span></a>
+        <button type="button" class="v3-btn v3-btn-primary" style="margin-top:12px;width:100%;" onclick="toggleMobile(); openBookingModal('15-Min Live BC Screen-Share', 'rap');">
+          Book 15-Min Live BC Demo →
+        </button>
       </div>
     </nav>`;
 
-  // Sticky shadow on scroll
   const nav = document.getElementById('main-nav');
   window.addEventListener('scroll', () => {
-    nav.classList.toggle('scrolled', window.scrollY > 8);
+    if (nav) nav.classList.toggle('scrolled', window.scrollY > 8);
   }, { passive: true });
+
+  document.addEventListener('click', (e) => {
+    ['v3-drop-apps', 'v3-drop-services'].forEach(id => {
+      const li = document.getElementById(id);
+      if (li && !li.contains(e.target)) li.classList.remove('open');
+    });
+  });
+
+  ensureGlobalBookingModal();
 }
 
 function toggleMobile() {
   const mn = document.getElementById('mobile-nav');
-  const btn = document.querySelector('.mobile-btn');
+  const btn = document.querySelector('.v3-mobile-btn');
+  if (!mn) return;
   const open = mn.classList.toggle('open');
-  btn.setAttribute('aria-expanded', open);
+  if (btn) btn.setAttribute('aria-expanded', open);
   mn.setAttribute('aria-hidden', !open);
 }
 
-// ── FOOTER ─────────────────────────────────────────────
+/* ── 2. V3.0 UNIFIED FOOTER ────────────────────────────── */
 function renderFooter() {
-  document.getElementById('footer-placeholder').innerHTML = `
+  const mount = document.getElementById('footer-placeholder');
+  if (!mount) return;
+  mount.innerHTML = `
     <footer class="footer">
       <div class="footer-grid">
         <div class="footer-brand">
@@ -114,14 +188,14 @@ function renderFooter() {
             <img src="/assets/logo-icon.png" alt="BC Team" style="height:36px;width:auto;display:block;">
             <span>BC TEAM</span>
           </div>
-          <p>Helping mid-sized businesses implement, rescue, and optimize Microsoft Dynamics 365 Business Central — across Canada and the US.</p>
+          <p>The #1 Microsoft Dynamics 365 Business Central AppSource suite, $2,500/mo Implementation-as-a-Service (IaaS), and senior ERP rescue practice across Canada and the US.</p>
           <div class="footer-address">
-            <strong style="color:rgba(255,255,255,0.5);font-family:'Nunito Sans',sans-serif;font-size:12px;text-transform:uppercase;letter-spacing:1px;">Canada HQ</strong><br>
-            577 Manorwood Court<br>Waterloo, ON N2K 3L6<br><br>
-            <a href="mailto:${EMAIL}" style="color:rgba(255,255,255,0.55);">${EMAIL}</a><br>
-            <a href="${PHONE_TEL}" style="color:rgba(255,255,255,0.55);">${PHONE_DISPLAY}</a>
+            <strong style="color:rgba(255,255,255,0.5);font-family:'Nunito Sans',sans-serif;font-size:12px;text-transform:uppercase;letter-spacing:1px;">North America HQ</strong><br>
+            577 Manorwood Court, Waterloo, ON N2K 3L6<br><br>
+            <a href="mailto:${EMAIL}" style="color:rgba(255,255,255,0.7);">${EMAIL}</a> &nbsp;·&nbsp;
+            <a href="${PHONE_TEL}" style="color:rgba(255,255,255,0.7);">${PHONE_DISPLAY}</a>
           </div>
-          <div class="social-links" style="margin-top:20px;">
+          <div class="social-links" style="margin-top:18px;">
             <a href="https://www.linkedin.com/in/bc-team" target="_blank" rel="noopener" class="social-link" aria-label="LinkedIn">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
             </a>
@@ -130,78 +204,404 @@ function renderFooter() {
             </a>
           </div>
         </div>
+
         <div class="footer-col">
-          <h4>Services</h4>
+          <h4>Native BC Apps</h4>
           <ul>
-            <li><a href="/pages/bc-implementation.html">BC Implementation</a></li>
-            <li><a href="/pages/bc-rescue-audit.html">BC Rescue Audit</a></li>
-            <li><a href="/pages/bc-optimization.html">BC Optimization</a></li>
-            <li><a href="/pages/rap.html">RAP — AR Automation</a></li>
+            <li><a href="/pages/rap.html">RAP — Autonomous AR ($539/mo)</a></li>
+            <li><a href="/pages/cardsense.html">CardSense &amp; EZ Bank Rec ($149/mo)</a></li>
+            <li><a href="/pages/cardsense.html#agent-docs">TMC Agent Docs — AI AP ($249/mo)</a></li>
+            <li><a href="/pages/cardsense.html#tmc-dms">TMC DMS — SharePoint ($199/mo)</a></li>
           </ul>
         </div>
+
         <div class="footer-col">
-          <h4>Company</h4>
+          <h4>Implementations &amp; Rescue</h4>
           <ul>
-            <li><a href="/pages/about.html">About Taylor</a></li>
-            <li><a href="/index.html#case-study">Client Results</a></li>
+            <li><a href="/pages/iaas.html">IaaS — $2,500/mo Subscription ERP</a></li>
+            <li><a href="/pages/bc-rescue-audit.html">48-Hr Foundation Audit ($2,997)</a></li>
+            <li><a href="/pages/bc-implementation.html">Turnkey BC Implementation</a></li>
+            <li><a href="/pages/bc-optimization.html">BC Optimization &amp; Speed</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Company &amp; Tools</h4>
+          <ul>
+            <li><a href="/index.html#roi-calc">CFO Cash &amp; ROI Calculator</a></li>
+            <li><a href="/pages/about.html">About Taylor McEachnie</a></li>
+            <li><a href="/pages/blog.html">BC Knowledge Base (55+ Guides)</a></li>
+            <li><a href="/pages/book.html">Book a Live BC Session</a></li>
             <li><a href="/pages/contact.html">Contact Us</a></li>
-          </ul>
-        </div>
-        <div class="footer-col">
-          <h4>Legal</h4>
-          <ul>
-            <li><a href="/pages/privacy.html">Privacy Policy</a></li>
-            <li><a href="/pages/privacy.html#casl">CASL Compliance</a></li>
-            <li><a href="mailto:${EMAIL}">Unsubscribe</a></li>
+            <li><a href="/pages/privacy.html">Privacy &amp; CASL Compliance</a></li>
           </ul>
         </div>
       </div>
       <div class="footer-bottom">
         <p>© 2026 BC TEAM — 1000228250 Ontario Inc. All Rights Reserved. &nbsp;|&nbsp; <a href="/pages/privacy.html">Privacy Policy</a></p>
-        <p>Microsoft Certified Partner</p>
+        <p>Microsoft Certified Partner · AppSource ISV (Prefix <code>TMC</code>)</p>
       </div>
     </footer>`;
 }
 
-// ── EXIT INTENT (homepage only) ─────────────────────────
+/* ── 3. GLOBAL 1-STEP BOOKING & TRIAGE MODAL ───────────── */
+function ensureGlobalBookingModal() {
+  if (document.getElementById('v3-global-booking-modal')) return;
+  const wrap = document.createElement('div');
+  wrap.className = 'v3-modal-backdrop';
+  wrap.id = 'v3-global-booking-modal';
+  wrap.innerHTML = `
+    <div class="v3-modal-card" role="dialog" aria-modal="true" aria-labelledby="v3-modal-title">
+      <button type="button" class="v3-modal-close" onclick="closeBookingModal()" aria-label="Close">✕</button>
+      <div style="font-size:11px;font-weight:800;color:var(--bc-blue);text-transform:uppercase;letter-spacing:0.07em;margin-bottom:4px;">
+        Direct Senior Triage · Zero Junior Sales Reps
+      </div>
+      <h3 id="v3-modal-title" style="font-family:'Plus Jakarta Sans',sans-serif;font-size:22px;font-weight:800;margin-bottom:6px;">
+        15-Min Live BC Screen-Share
+      </h3>
+      <p style="font-size:13.5px;color:var(--slate-600);margin-bottom:16px;">
+        Speak directly with 19-year BC architect Taylor McEachnie. Request a fast time window below or pick an exact calendar slot live.
+      </p>
+
+      <div class="v3-modal-tabs">
+        <button type="button" class="v3-modal-tab active" id="v3-mtab-fast" onclick="switchModalTab('fast')">⚡ 30-Sec Priority Request</button>
+        <button type="button" class="v3-modal-tab" id="v3-mtab-cal" onclick="switchModalTab('cal')">📅 Pick Exact Calendar Time</button>
+      </div>
+
+      <div id="v3-mpane-fast">
+        <div style="font-size:12px;font-weight:700;color:var(--slate-700);">Preferred Time Window (EST):</div>
+        <div class="v3-slot-grid" id="v3-slot-grid">
+          <button type="button" class="v3-slot-btn active" onclick="pickV3Slot(this)">Tomorrow AM</button>
+          <button type="button" class="v3-slot-btn" onclick="pickV3Slot(this)">Tomorrow PM</button>
+          <button type="button" class="v3-slot-btn" onclick="pickV3Slot(this)">This Week AM</button>
+          <button type="button" class="v3-slot-btn" onclick="pickV3Slot(this)">This Week PM</button>
+          <button type="button" class="v3-slot-btn" onclick="pickV3Slot(this)">Next Tue / Thu</button>
+          <button type="button" class="v3-slot-btn" onclick="pickV3Slot(this)">Email Me Times</button>
+        </div>
+
+        <form id="v3-fast-book-form" onsubmit="submitV3Booking(event)">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px;">
+            <input type="text" class="v3-input" id="v3-bk-name" placeholder="Your Name *" required>
+            <input type="email" class="v3-input" id="v3-bk-email" placeholder="Work Email *" required>
+          </div>
+          <select class="v3-input" id="v3-bk-erp" style="margin-bottom:10px;">
+            <option value="Already running Business Central (Cloud)">Current ERP: Already running Business Central (Cloud)</option>
+            <option value="Dynamics NAV / GP (Upgrading to BC)">Current ERP: Dynamics NAV / GP (Upgrading to BC)</option>
+            <option value="QuickBooks / Sage / NetSuite (Evaluating IaaS)">Current ERP: QuickBooks / Sage / NetSuite (Evaluating IaaS)</option>
+            <option value="Other ERP">Current ERP: Other</option>
+          </select>
+          <input type="text" class="v3-input" id="v3-bk-note" placeholder="Optional: # of users, AR balance, or #1 BC headache" style="margin-bottom:12px;">
+          <input type="text" id="v3-bk-hp" name="website" style="display:none;" tabindex="-1" autocomplete="off">
+          <button type="submit" class="v3-btn v3-btn-primary v3-btn-lg" id="v3-bk-submit" style="width:100%;">
+            Send My Teams Invite Request →
+          </button>
+          <div id="v3-bk-err" style="display:none;color:#DC2626;font-size:12.5px;margin-top:8px;font-weight:600;"></div>
+        </form>
+
+        <div style="text-align:center;margin-top:12px;font-size:12px;color:var(--slate-500);">
+          Want to lock an exact timestamp immediately?
+          <button type="button" onclick="switchModalTab('cal')" style="background:none;border:none;color:var(--bc-blue);font-weight:700;cursor:pointer;text-decoration:underline;">Open Live Microsoft Calendar →</button>
+        </div>
+      </div>
+
+      <div id="v3-mpane-cal" style="display:none;">
+        <div style="border:1px solid var(--slate-200);border-radius:12px;overflow:hidden;background:#f8fafc;">
+          <iframe id="v3-ms-iframe" title="Book with Taylor McEachnie" style="width:100%;height:500px;border:none;display:block;" loading="lazy"></iframe>
+        </div>
+        <div style="text-align:center;margin-top:10px;font-size:12px;color:var(--slate-500);">
+          Calendar blocked by corporate firewall?
+          <a id="v3-ms-ext-link" href="${MS_BOOKING_RAP}" target="_blank" rel="noopener" style="color:var(--bc-blue);font-weight:700;">Open Microsoft Bookings in New Tab ↗</a>
+        </div>
+      </div>
+    </div>`;
+  wrap.addEventListener('click', e => { if (e.target === wrap) closeBookingModal(); });
+  document.body.appendChild(wrap);
+}
+
+let _currentBookingTopic = '15-Min Live BC Screen-Share';
+let _currentBookingKey   = 'rap';
+
+window.openBookingModal = function(topic, sessionKey) {
+  ensureGlobalBookingModal();
+  _currentBookingTopic = topic || '15-Min Live BC Screen-Share';
+  _currentBookingKey   = sessionKey || (String(_currentBookingTopic).toLowerCase().includes('iaas') || String(_currentBookingTopic).toLowerCase().includes('audit') ? 'consulting' : 'rap');
+  const titleEl = document.getElementById('v3-modal-title');
+  if (titleEl) titleEl.textContent = _currentBookingTopic;
+
+  const targetUrl = _currentBookingKey === 'rap' ? MS_BOOKING_RAP : MS_BOOKING_DEFAULT;
+  const extLink = document.getElementById('v3-ms-ext-link');
+  if (extLink) extLink.href = targetUrl;
+
+  switchModalTab('fast');
+  document.getElementById('v3-global-booking-modal').classList.add('open');
+};
+
+window.closeBookingModal = function() {
+  const m = document.getElementById('v3-global-booking-modal');
+  if (m) m.classList.remove('open');
+};
+
+window.switchModalTab = function(tab) {
+  const isFast = tab === 'fast';
+  document.getElementById('v3-mtab-fast')?.classList.toggle('active', isFast);
+  document.getElementById('v3-mtab-cal')?.classList.toggle('active', !isFast);
+  const pFast = document.getElementById('v3-mpane-fast');
+  const pCal  = document.getElementById('v3-mpane-cal');
+  if (pFast) pFast.style.display = isFast ? 'block' : 'none';
+  if (pCal)  pCal.style.display  = isFast ? 'none'  : 'block';
+
+  if (!isFast) {
+    const iframe = document.getElementById('v3-ms-iframe');
+    const targetUrl = _currentBookingKey === 'rap' ? MS_BOOKING_RAP : MS_BOOKING_DEFAULT;
+    if (iframe && iframe.getAttribute('src') !== targetUrl) {
+      iframe.setAttribute('src', targetUrl);
+    }
+  }
+};
+
+window.pickV3Slot = function(btn) {
+  document.querySelectorAll('#v3-slot-grid .v3-slot-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+};
+
+window.submitV3Booking = async function(e) {
+  e.preventDefault();
+  const name  = document.getElementById('v3-bk-name').value.trim();
+  const email = document.getElementById('v3-bk-email').value.trim();
+  const erp   = document.getElementById('v3-bk-erp').value;
+  const note  = document.getElementById('v3-bk-note').value.trim();
+  const hp    = document.getElementById('v3-bk-hp').value;
+  const slot  = document.querySelector('#v3-slot-grid .v3-slot-btn.active')?.textContent || 'Flexible';
+  const btn   = document.getElementById('v3-bk-submit');
+  const errEl = document.getElementById('v3-bk-err');
+
+  errEl.style.display = 'none';
+  btn.disabled = true;
+  btn.textContent = 'Sending Request…';
+
+  const fullMessage =
+    `Session Requested: ${_currentBookingTopic}\n` +
+    `Preferred Window (EST): ${slot}\n` +
+    `Current ERP: ${erp}\n` +
+    `Page Source: ${window.location.pathname}\n` +
+    (note ? `Context / Notes: ${note}\n` : '');
+
+  try {
+    const res = await fetch('/api/contact', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ name, email, message: fullMessage, website: hp })
+    });
+
+    fetch('https://api.web3forms.com/submit', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify({
+        access_key: W3F_KEY_CONTACT,
+        subject: `🔥 Booking Request: ${_currentBookingTopic} — ${name}`,
+        from_name: 'BC Team v3 Booking Modal',
+        replyto: email,
+        name,
+        email,
+        message: fullMessage
+      })
+    }).catch(() => {});
+
+    if (!res.ok) {
+      const data = await res.json().catch(() => ({}));
+      if (res.status === 400) {
+        throw new Error(data.error || 'Please enter a valid name and work email.');
+      }
+    }
+
+    const calUrl = _currentBookingKey === 'rap' ? MS_BOOKING_RAP : MS_BOOKING_DEFAULT;
+    document.getElementById('v3-mpane-fast').innerHTML = `
+      <div style="background:#F0FDF4;border:1px solid #BBF7D0;border-radius:14px;padding:22px;text-align:center;">
+        <div style="font-size:28px;margin-bottom:6px;">✅</div>
+        <h4 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:18px;font-weight:800;color:#14532D;margin-bottom:6px;">
+          Request Received, ${name.replace(/[<>&"']/g, '')}!
+        </h4>
+        <p style="font-size:13.5px;color:#166534;margin-bottom:14px;">
+          Taylor's desk has your <strong>${slot} EST</strong> request for <strong>${_currentBookingTopic}</strong> and will send your Microsoft Teams invite shortly.
+        </p>
+        <a href="${calUrl}" target="_blank" rel="noopener" class="v3-btn v3-btn-primary v3-btn-sm">
+          Or Lock Exact Time on Calendar Right Now ↗
+        </a>
+      </div>`;
+  } catch (err) {
+    errEl.textContent = err.message || 'Could not submit — please try again or use the Calendar tab.';
+    errEl.style.display = 'block';
+    btn.disabled = false;
+    btn.textContent = 'Send My Teams Invite Request →';
+  }
+};
+
+/* ── 4. AUTOMATIC CONTEXTUAL BLOG CONVERSION ENGINE ────── */
+(function initBlogConversionEngine() {
+  document.addEventListener('DOMContentLoaded', () => {
+    const path = window.location.pathname || '';
+    if (!path.includes('/pages/blog/') || path.endsWith('/blog.html')) return;
+    if (document.querySelector('.v3-blog-trap')) return;
+
+    const pageText = ((document.title || '') + ' ' + (document.querySelector('h1')?.textContent || '')).toLowerCase();
+    const slug = path.split('/').pop().replace(/\.html$/, '') || 'blog-post';
+
+    let cfg = {
+      magnet: 'bc-optimization',
+      badge: '⚡ 48-Hr BC Diagnostic + Free 12-Point Checklist',
+      price: '$2,997 Audit · 100% Credited',
+      headline: 'Not sure if your Business Central setup is silently leaking cash?',
+      body: 'Unlock our 12-Point Business Central Foundation Health Check PDF — or have 19-year BC architect Taylor McEachnie inspect your COA, Dimensions, and Posting Groups in 48 hours.',
+      ctaBtn: 'Email Me the Free Checklist →',
+      productLink: '/pages/bc-rescue-audit.html',
+      productLabel: 'See 48-Hr Foundation Audit ($2,997) →',
+      modalTopic: '48-Hr BC Foundation Audit Triage'
+    };
+
+    if (/bank rec|reconcil|credit card|check ledger|statement import|cash receipt/.test(pageText)) {
+      cfg = {
+        magnet: 'cardsense',
+        badge: '💳 Native BC Extension · Built for Bank & Card Rec',
+        price: '$149/mo · 1-Day Install',
+        headline: 'Tired of fighting Business Central Bank Rec & negative credit card balances?',
+        body: 'CardSense & EZ Bank Rec restores classic zero-variance worksheet matching, strips check prefixes automatically, and auto-codes corporate cards. Grab our Month-End Close Checklist below:',
+        ctaBtn: 'Send Me the Close Checklist →',
+        productLink: '/pages/cardsense.html',
+        productLabel: 'Explore CardSense & EZ Bank Rec ($149/mo) →',
+        modalTopic: '15-Min CardSense & EZ Bank Rec Live Demo'
+      };
+    } else if (/receivable|\bar\b|\bdso\b|collections|reminder|overdue|cash flow|statement/.test(pageText)) {
+      cfg = {
+        magnet: 'rap',
+        badge: '💰 RAP · Autonomous AR Agent Inside Business Central',
+        price: '$539/mo · Live in 1 Day',
+        headline: 'Still chasing overdue BC invoices & statements manually?',
+        body: 'RAP automates scheduled statements (with original PDF invoices attached), 30/60/90-day escalations, and real-time 90-day cash forecasting directly inside BC. Get our Manual AR Cost Guide:',
+        ctaBtn: 'Unlock Free AR Cost Guide →',
+        productLink: '/pages/rap.html',
+        productLabel: 'See RAP AR Automation (15% DSO Cut) →',
+        modalTopic: '15-Min RAP Autonomous AR Demo'
+      };
+    } else if (/quickbooks|dynamics gp|\bnav\b|migrat|implement|switch|partner|cost|budget|worth it/.test(pageText)) {
+      cfg = {
+        magnet: 'iaas',
+        badge: '🏗️ Implementation-as-a-Service (IaaS) · Skip the $100k SOW',
+        price: 'From $2,500/mo All-Inclusive',
+        headline: 'Planning a Business Central migration or tired of $100k+ partner quotes?',
+        body: 'BC Team IaaS packages senior Business Central implementation, clean data migration, training, and ongoing optimization into one predictable $2,500/mo plan. Grab the Readiness Checklist:',
+        ctaBtn: 'Get the BC Readiness Checklist →',
+        productLink: '/pages/iaas.html',
+        productLabel: 'Compare $2,500/mo IaaS vs. Big VARs →',
+        modalTopic: '15-Min IaaS ($2,500/mo) Eligibility Check'
+      };
+    }
+
+    const articleRoot = document.querySelector('article') || document.querySelector('.prose') || document.querySelector('main');
+    if (!articleRoot) return;
+    const paragraphs = Array.from(articleRoot.querySelectorAll('p')).filter(p => p.textContent.trim().length > 60);
+    const anchorP = paragraphs[Math.min(2, paragraphs.length - 1)];
+    if (!anchorP) return;
+
+    const trap = document.createElement('div');
+    trap.className = 'v3-blog-trap';
+    trap.innerHTML = `
+      <div class="v3-blog-trap-top">
+        <span class="v3-blog-trap-badge">${cfg.badge}</span>
+        <span style="font-size:11px;background:rgba(255,255,255,0.12);padding:3px 9px;border-radius:999px;font-weight:700;">${cfg.price}</span>
+      </div>
+      <h3>${cfg.headline}</h3>
+      <p>${cfg.body}</p>
+      <form class="v3-blog-trap-form" id="v3-blog-trap-form">
+        <input type="text" name="name" placeholder="First name" style="max-width:170px;">
+        <input type="email" name="email" placeholder="Work email *" required>
+        <input type="text" name="website" style="display:none;" tabindex="-1" autocomplete="off">
+        <button type="submit" class="v3-btn v3-btn-primary v3-btn-sm">${cfg.ctaBtn}</button>
+      </form>
+      <div id="v3-blog-trap-msg" style="display:none;margin-top:10px;font-size:13px;"></div>
+      <div class="v3-blog-trap-links">
+        <a href="${cfg.productLink}">${cfg.productLabel}</a>
+        <button type="button" onclick="openBookingModal('${cfg.modalTopic.replace(/'/g, "\\'")}')">Or Book 15-Min Live BC Screen-Share →</button>
+      </div>`;
+
+    anchorP.insertAdjacentElement('afterend', trap);
+
+    const form = trap.querySelector('#v3-blog-trap-form');
+    const msg  = trap.querySelector('#v3-blog-trap-msg');
+    form.addEventListener('submit', async function(e) {
+      e.preventDefault();
+      const email = form.elements['email'].value.trim();
+      const name  = form.elements['name'].value.trim();
+      const website = form.elements['website'].value;
+      const btn = form.querySelector('button[type="submit"]');
+      if (!email) return;
+
+      btn.disabled = true;
+      btn.textContent = 'Unlocking…';
+
+      try {
+        const r = await fetch('/api/leads', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email, name, leadMagnet: cfg.magnet, postSlug: slug, website })
+        });
+        const data = await r.json();
+        if (!r.ok) throw new Error(data.error || 'Please check your email address.');
+        form.outerHTML = `
+          <div style="background:rgba(68,188,52,0.16);border:1px solid rgba(68,188,52,0.45);border-radius:10px;padding:14px 16px;color:#DCFCE7;font-size:13.5px;">
+            <strong>✓ Unlocked!</strong> Check your inbox or grab your copy directly:
+            <a href="${data.downloadUrl}" target="_blank" rel="noopener" style="color:#86EFAC;font-weight:800;margin-left:8px;text-decoration:underline;">Download PDF Guide →</a>
+          </div>`;
+      } catch (err) {
+        msg.style.display = 'block';
+        msg.style.color = '#FCA5A5';
+        msg.textContent = err.message || 'Could not unlock right now. Please try again.';
+        btn.disabled = false;
+        btn.textContent = cfg.ctaBtn;
+      }
+    });
+  });
+})();
+
+/* ── 5. SITEWIDE SMART EXIT-INTENT ─────────────────────── */
 (function initExitIntent() {
-  // Only run on the homepage
-  const path = window.location.pathname;
-  const isHome = path === '/' || path === '/index.html' || path === '';
-  if (!isHome) return;
+  const path = window.location.pathname || '';
+  if (path.includes('/book') || path.includes('/privacy') || path.includes('/admin')) return;
 
   let fired = false;
-  const STORAGE_KEY = 'bc_ei_dismissed';
+  const STORAGE_KEY = 'bc_ei_v3_dismissed';
 
   function alreadyDismissed() {
-    try { return sessionStorage.getItem(STORAGE_KEY) === '1'; } catch(e) { return false; }
+    try { return sessionStorage.getItem(STORAGE_KEY) === '1'; } catch (e) { return false; }
   }
   function dismiss() {
-    try { sessionStorage.setItem(STORAGE_KEY, '1'); } catch(e) {}
+    try { sessionStorage.setItem(STORAGE_KEY, '1'); } catch (e) {}
   }
 
   function injectOverlay() {
     if (fired || alreadyDismissed()) return;
+    if (document.getElementById('v3-global-booking-modal')?.classList.contains('open')) return;
     fired = true;
+
+    const slug = path === '/' || path === '/index.html' ? 'homepage-exit' : path.replace(/^\/+|\/+$/g, '').replace(/\//g, '-');
     const div = document.createElement('div');
     div.className = 'ei-overlay';
     div.id = 'ei-overlay';
     div.innerHTML = `
-      <div class="ei-box" role="dialog" aria-modal="true" aria-label="Free AR Checklist">
+      <div class="ei-box" role="dialog" aria-modal="true" aria-label="Free Business Central Diagnostic Checklist">
         <button class="ei-close" id="ei-close" aria-label="Close">✕</button>
         <div class="ei-icon">📋</div>
-        <h3>Before you go — free AR checklist</h3>
-        <p>12 things your AR process should be doing automatically. Used by Controllers across North America to find hidden cash flow leaks.</p>
+        <h3>Before you leave — grab the 12-Point BC Cash &amp; Close Checklist</h3>
+        <p>Used by North American CFOs &amp; Controllers to spot hidden Business Central posting errors, slow bank recs, and manual AR cash leaks in 5 minutes.</p>
         <div class="ei-form" id="ei-form">
-          <input type="text" id="ei-name" placeholder="Your first name" autocomplete="given-name" required>
-          <input type="email" id="ei-email" placeholder="Work email" autocomplete="email" required>
+          <input type="text" id="ei-name" placeholder="Your first name" autocomplete="given-name">
+          <input type="email" id="ei-email" placeholder="Work email *" autocomplete="email" required>
           <div class="ei-consent">
-            <input type="checkbox" id="ei-consent-cb">
-            <label for="ei-consent-cb">I agree to receive the checklist and occasional BC tips from BC Team. <a href="/pages/privacy.html" target="_blank">Privacy policy</a>. Unsubscribe anytime.</label>
+            <input type="checkbox" id="ei-consent-cb" checked>
+            <label for="ei-consent-cb">Send me the PDF checklist and occasional Business Central insights from BC Team. <a href="/pages/privacy.html" target="_blank">Privacy policy</a>. Unsubscribe anytime.</label>
           </div>
-          <button class="btn btn-primary" id="ei-submit" style="width:100%;">Send me the checklist →</button>
+          <button class="v3-btn v3-btn-primary" id="ei-submit" style="width:100%;">Unlock Free PDF Checklist →</button>
         </div>
-        <div class="ei-skip"><button id="ei-skip">No thanks, I don't need this</button></div>
+        <div class="ei-skip"><button id="ei-skip">No thanks, I'll pass</button></div>
       </div>`;
     document.body.appendChild(div);
 
@@ -211,6 +611,44 @@ function renderFooter() {
     document.getElementById('ei-submit').onclick = submitEI;
 
     requestAnimationFrame(() => { div.classList.add('visible'); });
+
+    async function submitEI() {
+      const name    = (document.getElementById('ei-name')?.value || '').trim();
+      const email   = (document.getElementById('ei-email')?.value || '').trim();
+      const consent = document.getElementById('ei-consent-cb')?.checked;
+      if (!email || !consent) {
+        alert('Please enter your work email and confirm the consent checkbox.');
+        return;
+      }
+      const btn = document.getElementById('ei-submit');
+      btn.disabled = true;
+      btn.textContent = 'Unlocking…';
+
+      try {
+        const r = await fetch('/api/leads', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email, name, leadMagnet: 'rap', postSlug: slug, website: '' })
+        });
+        const data = await r.json().catch(() => ({}));
+        const dl = data.downloadUrl || CHECKLIST_URL;
+        const form = document.getElementById('ei-form');
+        const skip = document.querySelector('.ei-skip');
+        if (form) {
+          form.innerHTML = `
+            <div class="ei-success">
+              <h4>✓ Unlocked &amp; Sent!</h4>
+              <p style="margin-bottom:14px;">Your copy is on its way to ${email.replace(/[<>&"']/g, '')} — or open it immediately below:</p>
+              <a href="${dl}" target="_blank" rel="noopener" class="v3-btn v3-btn-green v3-btn-sm">Download PDF Now →</a>
+            </div>`;
+        }
+        if (skip) skip.style.display = 'none';
+        dismiss();
+      } catch (err) {
+        btn.disabled = false;
+        btn.textContent = 'Unlock Free PDF Checklist →';
+      }
+    }
   }
 
   function closeEI() {
@@ -219,109 +657,33 @@ function renderFooter() {
     if (ov) { ov.classList.remove('visible'); setTimeout(() => ov.remove(), 300); }
   }
 
-  function submitEI() {
-    const name  = (document.getElementById('ei-name')?.value || '').trim();
-    const email = (document.getElementById('ei-email')?.value || '').trim();
-    const consent = document.getElementById('ei-consent-cb')?.checked;
-    if (!name || !email || !consent) { alert('Please fill in all fields and accept the consent checkbox.'); return; }
-    const btn = document.getElementById('ei-submit');
-    btn.disabled = true; btn.textContent = 'Sending…';
-
-    // Notify BC Team via Web3Forms
-    function notifyBCTeam() {
-      fetch('https://api.web3forms.com/submit', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-        body: JSON.stringify({
-          access_key: W3F_KEY_EXIT,
-          subject: '📋 New AR Checklist Lead — ' + name,
-          from_name: 'BC Team Website',
-          replyto: email,
-          name: name,
-          email: email,
-          source: 'AR Checklist Pop-up — bcteam1.com',
-          casl_consent: 'Yes — explicit consent given on checklist pop-up form',
-          botcheck: ''
-        })
-      }).catch(() => {}); // Silent fail — visitor experience unaffected
-    }
-
-    // Load EmailJS SDK if not already loaded, then send
-    function sendViaEmailJS() {
-      emailjs.init(EJS_PUBLIC_KEY);
-      const templateParams = {
-        to_name:       name,
-        to_email:      email,
-        checklist_url: CHECKLIST_URL,
-        reply_to:      EMAIL,
-      };
-      // Send auto-reply to visitor
-      emailjs.send(EJS_SERVICE_ID, EJS_TEMPLATE_ID, templateParams)
-        .then(() => {
-          notifyBCTeam(); // Notify BC Team of new lead
-          const form = document.getElementById('ei-form');
-          const skip = document.querySelector('.ei-skip');
-          if (form) form.innerHTML = '<div class="ei-success"><h4>✓ On its way!</h4><p>Check your inbox — the checklist will arrive within a few minutes.</p></div>';
-          if (skip) skip.style.display = 'none';
-          dismiss();
-          setTimeout(closeEI, 4000);
-        })
-        .catch(() => { btn.disabled = false; btn.textContent = 'Send me the checklist →'; });
-    }
-
-    if (typeof emailjs === 'undefined') {
-      const s = document.createElement('script');
-      s.src = 'https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js';
-      s.onload = sendViaEmailJS;
-      s.onerror = () => { btn.disabled = false; btn.textContent = 'Send me the checklist →'; };
-      document.head.appendChild(s);
-    } else {
-      sendViaEmailJS();
-    }
-  }
-
   document.addEventListener('DOMContentLoaded', () => {
     if (alreadyDismissed()) return;
-
-    // Desktop: mouse leaves viewport toward top
     document.addEventListener('mouseleave', e => {
-      if (e.clientY < 10) injectOverlay();
+      if (e.clientY < 8) injectOverlay();
     });
-
-    // All devices: trigger when footer scrolls into view
-    const footerObserver = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          setTimeout(injectOverlay, 600);
-          footerObserver.disconnect();
-        }
-      });
-    }, { threshold: 0.1 });
-
-    const footer = document.querySelector('footer') || document.getElementById('footer-placeholder');
-    if (footer) footerObserver.observe(footer);
   });
 })();
 
-// ── TRACKING INJECTION ───────────────────────────────────
+/* ── 6. ANALYTICS & TRACKING ───────────────────────────── */
 (function injectTracking() {
-  // Google Analytics 4
   if (GA4_ID && GA4_ID !== 'G-XXXXXXXXXX') {
     const s = document.createElement('script');
-    s.async = true; s.src = `https://www.googletagmanager.com/gtag/js?id=${GA4_ID}`;
+    s.async = true;
+    s.src = `https://www.googletagmanager.com/gtag/js?id=${GA4_ID}`;
     document.head.appendChild(s);
     window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', GA4_ID);
+    function gtag(){ dataLayer.push(arguments); }
+    gtag('js', new Date());
+    gtag('config', GA4_ID);
     window.gtag = gtag;
   }
-  // Microsoft Clarity
   if (CLARITY_ID && CLARITY_ID !== 'XXXXXXXXXX') {
     (function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
     t=l.createElement(r);t.async=1;t.src='https://www.clarity.ms/tag/'+i;
-    y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    y=l.getElementsByTagName('script')[0];y.parentNode.insertBefore(t,y);
     })(window,document,'clarity','script',CLARITY_ID);
   }
-  // LinkedIn Insight Tag
   if (LI_PARTNER && LI_PARTNER !== 'XXXXXXX') {
     window._linkedin_partner_id = LI_PARTNER;
     window._linkedin_data_partner_ids = window._linkedin_data_partner_ids || [];
@@ -333,7 +695,7 @@ function renderFooter() {
   }
 })();
 
-// ── CONTACT FORM HANDLER ──────────────────────────────────
+/* ── 7. CONTACT FORM HANDLER ───────────────────────────── */
 function initContactForm(formId) {
   const form = document.getElementById(formId);
   if (!form) return;
@@ -341,20 +703,53 @@ function initContactForm(formId) {
     e.preventDefault();
     const btn = form.querySelector('button[type=submit]');
     const consent = form.querySelector('input[name=consent]');
-    if (consent && !consent.checked) { alert('Please accept the consent checkbox to continue.'); return; }
+    if (consent && !consent.checked) {
+      alert('Please accept the consent checkbox to continue.');
+      return;
+    }
     const orig = btn.textContent;
-    btn.disabled = true; btn.textContent = 'Sending…';
+    btn.disabled = true;
+    btn.textContent = 'Sending…';
+
     const data = {};
     new FormData(form).forEach((v, k) => { data[k] = v; });
-    data.access_key = W3F_KEY_CONTACT;
-    data.from_name  = 'BC Team Website Contact';
-    data.botcheck   = '';
+
+    const compiledMsg =
+      `Company: ${data.company || 'N/A'}\n` +
+      `Phone: ${data.phone || 'N/A'}\n` +
+      `Topic: ${data.service || data.subject || 'General Inquiry'}\n\n` +
+      `${data.message || ''}`;
+
     try {
-      const r = await fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(data) });
-      const j = await r.json();
-      if (j.success) {
-        form.innerHTML = '<div style="text-align:center;padding:40px 0;"><div style="font-size:48px;margin-bottom:16px;">✅</div><h3 style="font-size:22px;font-weight:900;margin-bottom:8px;">Message received!</h3><p style="color:#666;">Taylor will be in touch within 1 business day.</p></div>';
-      } else { throw new Error('Submit failed'); }
-    } catch(_) { btn.disabled = false; btn.textContent = orig; alert('Something went wrong. Please email us directly at ' + EMAIL); }
+      const apiRes = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: data.name || 'Website Visitor',
+          email: data.email || '',
+          message: compiledMsg,
+          website: data.botcheck || ''
+        })
+      });
+
+      fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify(Object.assign({}, data, {
+          access_key: W3F_KEY_CONTACT,
+          from_name: 'BC Team Website Contact'
+        }))
+      }).catch(() => {});
+
+      if (!apiRes.ok && apiRes.status === 400) {
+        throw new Error('Validation failed');
+      }
+
+      form.innerHTML = '<div style="text-align:center;padding:36px 0;"><div style="font-size:48px;margin-bottom:16px;">✅</div><h3 style="font-family:\'Plus Jakarta Sans\',sans-serif;font-weight:800;font-size:22px;margin-bottom:8px;">Message received!</h3><p style="color:#64748B;">Taylor personally reviews every inquiry and will get back to you within 1 business day.</p></div>';
+    } catch (err) {
+      btn.disabled = false;
+      btn.textContent = orig;
+      alert('Please check your name, email, and message — or email bc@bcteam1.com directly.');
+    }
   });
 }

@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Business Central Implementation, Rescue & AR Automation | BC Team</title>
-  <meta name="description" content="BC Team helps mid-sized businesses implement, rescue, and optimize Microsoft Dynamics 365 Business Central. 19+ years experience. Canada & US.">
+  <title>Business Central Apps (RAP, CardSense), $2,500/mo IaaS &amp; ERP Rescue | BC Team</title>
+  <meta name="description" content="Put AR, corporate cards, bank rec &amp; AP on autopilot inside Microsoft Dynamics 365 Business Central — or subscribe to senior BC Implementation-as-a-Service (IaaS) from $2,500/mo. 19+ years expertise.">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://www.bcteam1.com/">
   <link rel="icon" type="image/x-icon" href="/assets/favicon.ico">
@@ -13,8 +13,8 @@
   <!-- Open Graph -->
   <meta property="og:type"        content="website">
   <meta property="og:url"         content="https://www.bcteam1.com/">
-  <meta property="og:title"       content="BC Team — Business Central Experts">
-  <meta property="og:description" content="Implement, rescue, and optimize Microsoft Dynamics 365 Business Central. 19+ years. Canada & US.">
+  <meta property="og:title"       content="BC Team — #1 Business Central App Suite, IaaS &amp; Senior Architecture">
+  <meta property="og:description" content="Autonomous AR (RAP), CardSense &amp; EZ Bank Rec, $2,500/mo Implementation-as-a-Service, and 48-Hr BC Foundation Rescue Audits.">
   <meta property="og:image"       content="https://www.bcteam1.com/assets/og-home.jpg">
   <meta name="twitter:card"       content="summary_large_image">
 
@@ -102,257 +102,495 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700;800;900&family=Lato:wght@300;400;700&display=swap" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700;800;900&family=Lato:wght@300;400;700&display=swap"></noscript>
   <link rel="stylesheet" href="/style.css">
+  <style>
+    body.v3-home { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; color: var(--slate-900); background: #fff; }
+    body.v3-home h1, body.v3-home h2, body.v3-home h3, body.v3-home h4 { font-family: 'Plus Jakarta Sans', -apple-system, sans-serif; letter-spacing: -0.025em; }
+    .v3-container { max-width: 1240px; margin: 0 auto; padding: 0 24px; }
+    .mono { font-family: 'JetBrains Mono', monospace; }
+    .v3-hero { background: radial-gradient(circle at 82% 24%, rgba(5, 164, 244, 0.18) 0%, rgba(7, 14, 26, 0) 48%), radial-gradient(circle at 18% 85%, rgba(236, 84, 52, 0.14) 0%, rgba(7, 14, 26, 0) 45%), linear-gradient(165deg, #070E1A 0%, #0D1B32 60%, #091324 100%); color: #fff; padding: 46px 0 38px; border-bottom: 1px solid rgba(255, 255, 255, 0.08); }
+    .intent-switcher-wrap { display: inline-flex; align-items: center; background: rgba(255, 255, 255, 0.07); border: 1px solid rgba(255, 255, 255, 0.14); padding: 4px; border-radius: 999px; margin-bottom: 22px; gap: 4px; flex-wrap: wrap; }
+    .intent-pill { border: none; background: transparent; color: #94A3B8; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 12px; font-weight: 700; padding: 6px 14px; border-radius: 999px; cursor: pointer; transition: all 0.18s; }
+    .intent-pill.active { background: var(--bc-blue); color: #06101E; box-shadow: 0 2px 10px rgba(5, 164, 244, 0.35); }
+    .v3-hero-grid { display: grid; grid-template-columns: 1.02fr 1.08fr; gap: 36px; align-items: center; }
+    .v3-hero h1 { font-size: clamp(30px, 3.6vw, 46px); font-weight: 800; line-height: 1.1; margin-bottom: 16px; }
+    .v3-hero h1 .accent { color: var(--bc-yellow); }
+    .v3-hero-lead { font-size: 16px; color: #CBD5E1; line-height: 1.6; margin-bottom: 20px; max-width: 545px; }
+    .v3-hero-pills { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 24px; }
+    .v3-proof-pill { display: flex; align-items: flex-start; gap: 9px; background: rgba(255, 255, 255, 0.045); border: 1px solid rgba(255, 255, 255, 0.09); padding: 10px 12px; border-radius: 10px; font-size: 12.5px; color: #E2E8F0; text-decoration: none; transition: border-color 0.15s, background 0.15s; }
+    .v3-proof-pill:hover { border-color: rgba(5, 164, 244, 0.45); background: rgba(255, 255, 255, 0.08); }
+    .v3-proof-pill .dot { color: var(--bc-green); font-weight: 900; flex-shrink: 0; }
+    .v3-hero-ctas { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+    .v3-hero-guarantee { font-size: 12px; color: #94A3B8; display: flex; align-items: center; gap: 8px; }
+    .v3-hero-guarantee strong { color: #86EFAC; }
+    .v3-trust-strip { margin-top: 34px; padding-top: 22px; border-top: 1px solid rgba(255, 255, 255, 0.1); display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+    .v3-trust-label { font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: #94A3B8; }
+    .v3-trust-logos { display: flex; align-items: center; gap: 28px; flex-wrap: wrap; }
+    .v3-trust-logos img { height: 34px; width: auto; max-width: 130px; object-fit: contain; filter: brightness(0) invert(1); opacity: 0.75; transition: opacity 0.2s; }
+    .v3-trust-logos img:hover { opacity: 1; }
+    .v3-sec { padding: 76px 0; }
+    .v3-sec-slate { background: var(--slate-50); border-top: 1px solid var(--slate-200); border-bottom: 1px solid var(--slate-200); }
+    .v3-sec-dark { background: var(--navy-950); color: #fff; }
+    .v3-eyebrow { display: inline-block; font-size: 11.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.09em; color: var(--bc-red); background: rgba(236, 84, 52, 0.1); padding: 4px 10px; border-radius: 999px; margin-bottom: 12px; }
+    .v3-eyebrow.blue { color: var(--bc-blue); background: rgba(5, 164, 244, 0.14); }
+    .v3-sec-hdr { max-width: 760px; margin-bottom: 42px; }
+    .v3-sec-hdr h2 { font-size: clamp(26px, 3vw, 38px); font-weight: 800; line-height: 1.15; margin-bottom: 12px; }
+    .v3-sec-hdr p { font-size: 16px; color: var(--slate-600); line-height: 1.65; }
+    .v3-sec-dark .v3-sec-hdr p { color: #94A3B8; }
+    .apps-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; margin-bottom: 24px; }
+    .app-card { background: #fff; border: 2px solid var(--slate-200); border-radius: 16px; padding: 26px; display: flex; flex-direction: column; justify-content: space-between; transition: all 0.2s ease; }
+    .app-card.selected { border-color: var(--bc-blue); box-shadow: 0 12px 30px rgba(5, 164, 244, 0.12); }
+    .app-card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+    .app-badge { font-size: 10.5px; font-weight: 800; padding: 3px 9px; border-radius: 999px; text-transform: uppercase; letter-spacing: 0.04em; }
+    .badge-live { background: #DCFCE7; color: #166534; }
+    .badge-early { background: #E0F2FE; color: #075985; }
+    .badge-ai { background: #FEF3C7; color: #92400E; }
+    .app-price-num { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 24px; font-weight: 800; color: var(--slate-900); line-height: 1; text-align: right; }
+    .app-price-sub { font-size: 11px; color: var(--slate-500); text-align: right; margin-top: 3px; }
+    .app-card h3 { font-size: 20px; font-weight: 800; margin-bottom: 6px; }
+    .app-hook { font-size: 13.5px; font-weight: 700; color: var(--bc-red); margin-bottom: 10px; }
+    .app-desc { font-size: 14px; color: var(--slate-600); margin-bottom: 14px; line-height: 1.6; }
+    .app-features { list-style: none; margin-bottom: 18px; display: grid; gap: 7px; }
+    .app-features li { font-size: 13px; color: var(--slate-700); display: flex; align-items: flex-start; gap: 8px; line-height: 1.45; }
+    .app-features li::before { content: "✓"; color: var(--bc-green); font-weight: 900; flex-shrink: 0; }
+    .app-card-footer { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-top: 14px; border-top: 1px solid var(--slate-100); flex-wrap: wrap; }
+    .stack-toggle-label { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; cursor: pointer; color: var(--slate-900); user-select: none; }
+    .stack-toggle-label input { width: 17px; height: 17px; accent-color: var(--bc-blue); cursor: pointer; }
+    .stack-bar { background: linear-gradient(135deg, #0C1629 0%, #15294B 100%); color: #fff; border-radius: 16px; padding: 22px 26px; display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; box-shadow: var(--v3-shadow-md); }
+    .stack-metrics { display: flex; align-items: center; gap: 28px; flex-wrap: wrap; }
+    .stack-metric-label { font-size: 11px; color: #94A3B8; text-transform: uppercase; letter-spacing: 0.05em; font-weight: 700; }
+    .stack-metric-val { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 22px; font-weight: 800; color: #fff; }
+    .stack-metric-val.green { color: #4ADE80; }
+    .iaas-grid { display: grid; grid-template-columns: 0.95fr 1.15fr; gap: 24px; align-items: stretch; margin-bottom: 28px; }
+    .compare-card { border-radius: 16px; padding: 28px; }
+    .compare-old { background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.12); }
+    .compare-iaas { background: linear-gradient(160deg, #102444 0%, #0A182F 100%); border: 2px solid var(--bc-blue); box-shadow: 0 20px 50px rgba(5, 164, 244, 0.18); position: relative; }
+    .iaas-ribbon { position: absolute; top: -13px; right: 24px; background: var(--bc-yellow); color: #09111E; font-size: 11px; font-weight: 800; padding: 4px 12px; border-radius: 999px; text-transform: uppercase; letter-spacing: 0.05em; }
+    .price-giant { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 38px; font-weight: 800; margin: 10px 0 6px; }
+    .compare-list { list-style: none; margin: 18px 0 24px; display: grid; gap: 10px; font-size: 14px; }
+    .compare-old .compare-list li { color: #94A3B8; display: flex; gap: 9px; }
+    .compare-iaas .compare-list li { color: #F1F5F9; display: flex; gap: 9px; }
+    .wedge-banner { background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(252, 188, 60, 0.4); border-radius: 16px; padding: 24px 28px; display: grid; grid-template-columns: 1.4fr 0.6fr; gap: 24px; align-items: center; }
+    .calc-shell { background: #fff; border: 1px solid var(--slate-200); border-radius: 20px; box-shadow: var(--v3-shadow-md); display: grid; grid-template-columns: 1.05fr 0.95fr; overflow: hidden; }
+    .calc-inputs { padding: 32px; border-right: 1px solid var(--slate-200); }
+    .slider-group { margin-bottom: 22px; }
+    .slider-hdr { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 8px; font-size: 13.5px; font-weight: 700; color: var(--slate-700); }
+    .slider-val { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 18px; font-weight: 800; color: var(--bc-blue); }
+    .calc-inputs input[type="range"] { width: 100%; accent-color: var(--bc-red); height: 6px; cursor: pointer; }
+    .calc-outputs { background: var(--slate-900); color: #fff; padding: 32px; display: flex; flex-direction: column; justify-content: space-between; }
+    .calc-big-num { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 42px; font-weight: 800; color: #4ADE80; line-height: 1.05; margin: 6px 0 16px; }
+    .calc-subgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 20px; }
+    .calc-mini-box { background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.1); padding: 12px; border-radius: 10px; }
+    .lead-inline-form { background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.14); padding: 16px; border-radius: 12px; }
+    .lead-inline-row { display: flex; gap: 8px; margin-top: 8px; }
+    .lead-inline-row input { flex: 1; padding: 10px 12px; border-radius: 8px; border: 1px solid rgba(255, 255, 255, 0.22); background: rgba(7, 14, 26, 0.7); color: #fff; font-size: 13.5px; }
+    .founder-grid { display: grid; grid-template-columns: 350px 1fr; gap: 44px; align-items: center; }
+    .founder-photo-card { position: relative; border-radius: 18px; overflow: hidden; box-shadow: var(--v3-shadow-md); background: var(--navy-900); }
+    .founder-photo-card img { width: 100%; height: 370px; object-fit: cover; display: block; }
+    .loom-overlay-btn { position: absolute; bottom: 14px; left: 14px; right: 14px; background: rgba(7, 14, 26, 0.88); backdrop-filter: blur(8px); color: #fff; border: 1px solid rgba(255, 255, 255, 0.2); border-radius: 12px; padding: 10px 14px; display: flex; align-items: center; gap: 10px; cursor: pointer; text-align: left; font-family: inherit; }
+    .play-circle { width: 34px; height: 34px; border-radius: 50%; background: var(--bc-red); display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 13px; }
+    @media (max-width: 980px) { .v3-hero-grid, .apps-grid, .iaas-grid, .calc-shell, .founder-grid, .wedge-banner { grid-template-columns: 1fr; } .calc-inputs { border-right: none; border-bottom: 1px solid var(--slate-200); } }
+    @media (max-width: 600px) { .v3-hero-pills, .calc-subgrid { grid-template-columns: 1fr; } .lead-inline-row { flex-direction: column; } }
+  </style>
 </head>
-<body>
-
-<!-- ALERT BANNER -->
-<div class="bc-alert-banner">
-  <div class="bc-alert-banner-inner">
-    <span class="bc-alert-text">🔥 <strong>Free BC Health Check</strong> — Find out if your Business Central is silently costing you money</span>
-    <div class="alert-btns">
-      <a href="https://www.bcteam1.com/pages/book.html" target="_blank" rel="noopener" class="alert-btn alert-btn-primary">Book Free 30-Min Call</a>
-      <a href="/pages/bc-rescue-audit.html" class="alert-btn alert-btn-outline">See Rescue Audit →</a>
-    </div>
-  </div>
-</div>
+<body class="v3-home">
 
 <div id="navbar-placeholder"></div>
 
 <main>
-
-  <!-- ── HERO ─────────────────────────────────────── -->
-  <section class="hero">
-    <div class="hero-inner">
-      <div class="hero-eyebrow">Microsoft Certified Partner</div>
-      <h1>Your Business Central is costing you <span>more than you think.</span></h1>
-      <p class="hero-sub">Bad setup. Wrong chart of accounts. Manual AR. Slow reports. We find it, fix it, and build you a BC environment that actually drives your business forward.</p>
-      <ul class="hero-bullets">
-        <li>Implementation done right — the foundation that determines everything</li>
-        <li>Rescue audits for BC environments that went sideways</li>
-        <li>RAP — automate your entire AR collections process inside BC</li>
-        <li>140+ successful BC projects across Canada and the US</li>
-      </ul>
-      <div class="hero-btns">
-        <a href="https://www.bcteam1.com/pages/book.html" target="_blank" rel="noopener" class="btn btn-primary btn-lg">Book a Free 30-Min Call</a>
-        <a href="/pages/services.html" class="btn btn-outline">See Our Services</a>
+  <!-- 1. HERO + INTERACTIVE BC COCKPIT -->
+  <section class="v3-hero" id="hero">
+    <div class="v3-container">
+      <div class="intent-switcher-wrap" role="tablist" aria-label="Select your Business Central stage">
+        <button type="button" class="intent-pill active" id="intent-existing" onclick="setBuyerIntent('existing')">⚡ Already Running Business Central (Apps &amp; Rescue)</button>
+        <button type="button" class="intent-pill" id="intent-migrating" onclick="setBuyerIntent('migrating')">🏗️ Moving to Business Central (IaaS &amp; Implementation)</button>
       </div>
-    </div>
-  </section>
 
-  <!-- ── STATS BAR ──────────────────────────────── -->
-  <section class="stats-bar" aria-label="BC Team by the numbers">
-    <div class="stats-grid">
-      <div>
-        <div class="stat-number">19<span class="stat-suffix">+</span></div>
-        <div class="stat-label">Years Business Central expertise</div>
-      </div>
-      <div>
-        <div class="stat-number">140<span class="stat-suffix">+</span></div>
-        <div class="stat-label">Successful BC projects</div>
-      </div>
-      <div>
-        <div class="stat-number">$4.2<span class="stat-suffix">M</span></div>
-        <div class="stat-label">Cash flow visibility restored — one client</div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ── SERVICES ──────────────────────────────── -->
-  <section class="section bg-light" aria-labelledby="services-heading">
-    <div class="container">
-      <div class="section-label">What We Do</div>
-      <h2 class="section-title" id="services-heading">4 Ways We Work With You</h2>
-      <p class="section-sub">Business Central done right — from first implementation to ongoing optimization and AR automation.</p>
-      <div class="services-grid">
-        <div class="service-card card-red">
-          <div class="service-icon" aria-hidden="true">🏗️</div>
-          <h3>BC Implementation</h3>
-          <p>Get Business Central set up the right way from day one. The chart of accounts, data model, and workflows that will define your reporting accuracy for years.</p>
-          <a href="/pages/bc-implementation.html" class="service-link">Learn More →</a>
-        </div>
-        <div class="service-card card-green">
-          <div class="service-icon" aria-hidden="true">🚑</div>
-          <h3>BC Rescue Audit</h3>
-          <p>Month-end takes weeks? Reports are wrong? System is slow? We diagnose the root causes in your BC environment and give you a prioritized fix plan — fast.</p>
-          <a href="/pages/bc-rescue-audit.html" class="service-link">Book Rescue Audit →</a>
-        </div>
-        <div class="service-card card-blue">
-          <div class="service-icon" aria-hidden="true">⚙️</div>
-          <h3>BC Optimization</h3>
-          <p>Already live in BC but not getting full value? We identify and implement improvements to workflows, reporting, integrations, and performance.</p>
-          <a href="/pages/bc-optimization.html" class="service-link">Learn More →</a>
-        </div>
-        <div class="service-card card-yellow">
-          <div class="service-icon" aria-hidden="true">💰</div>
-          <h3>RAP — AR Automation</h3>
-          <p>Hire your first AR agent that lives inside Business Central. Automate statements, collections follow-ups, and real-time cash flow forecasting.</p>
-          <a href="/pages/rap.html" class="service-link">See RAP →</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ── ABOUT TAYLOR ──────────────────────────── -->
-  <section class="section" style="background:#fff;" aria-labelledby="about-heading">
-    <div class="container">
-      <div class="about-grid">
-        <div class="about-img-wrap">
-          <img src="/assets/taylor.jpg" alt="Taylor McEachnie, President & CEO of BC Team" class="about-img" width="420" height="388" loading="lazy" style="width:100%;border-radius:16px;display:block;">
-          <div class="about-badge">
-            <span class="about-badge-num">19+</span>
-            <span class="about-badge-label">Years in BC</span>
-          </div>
-        </div>
-        <div class="about-text">
-          <div class="section-label">About the Founder</div>
-          <h2 class="section-title" id="about-heading">Taylor McEachnie</h2>
-          <p class="about-title-sub">President &amp; CEO, BC Team</p>
-          <p style="color:var(--gray-mid);font-size:16px;line-height:1.8;margin-bottom:16px;">
-            Taylor has spent 19+ years inside Microsoft Dynamics 365 Business Central — implementing it, rescuing it, and building products that run on top of it.
-          </p>
-          <p style="color:var(--gray-mid);font-size:16px;line-height:1.8;margin-bottom:24px;">
-            His core belief: <strong style="color:var(--gray-dark);">"The foundation determines everything."</strong> Set up BC wrong from the start and every report, every decision, every month-end downstream pays the price.
-          </p>
-          <a href="/pages/about.html" class="btn btn-dark">About Taylor</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ── TRUSTED CLIENTS ───────────────────────── -->
-  <section class="clients-section" aria-label="Trusted clients">
-    <div class="clients-label">Trusted by Finance Teams Across Canada &amp; the US</div>
-    <div class="clients-row">
-      <img src="/assets/logo-natures-source.png"
-           alt="Nature's Source Natural Dispensary"
-           style="width:200px;height:86px;object-fit:contain;opacity:0.65;filter:grayscale(100%);"
-           loading="lazy">
-      <img src="/assets/logo-natures-signature.png"
-           alt="Nature's Signature Natural Dispensary"
-           style="width:200px;height:86px;object-fit:contain;opacity:0.65;filter:grayscale(100%);"
-           loading="lazy">
-      <img src="/assets/logo-seneca.png"
-           alt="Seneca Stainless"
-           style="width:200px;height:86px;object-fit:contain;opacity:0.65;filter:grayscale(100%);"
-           loading="lazy">
-      <img src="/assets/logo-marketplace-events.png"
-           alt="Marketplace Events"
-           style="width:200px;height:86px;object-fit:contain;opacity:0.65;filter:grayscale(100%);"
-           loading="lazy">
-      <img src="/assets/logo-marcatus.png"
-           alt="Marcatus"
-           style="width:200px;height:86px;object-fit:contain;opacity:0.65;filter:grayscale(100%);"
-           loading="lazy">
-    </div>
-  </section>
-
-  <!-- ── CASE STUDY ────────────────────────────── -->
-  <section class="section bg-dark" id="case-study" aria-labelledby="case-heading">
-    <div class="container">
-      <div class="section-label">Real ERP Recovery Story</div>
-      <h2 class="section-title" id="case-heading">$40M Contractor — ERP Rescue</h2>
-      <p style="color:rgba(255,255,255,0.6);max-width:600px;font-size:16px;line-height:1.7;margin-bottom:16px;">
-        A $40M general contractor came to BC Team with a Business Central environment that had been misconfigured from day one. Month-end close was taking three weeks. Job cards took 4 minutes to load. Management had zero real-time visibility into project financials.
-      </p>
-      <div class="case-metrics">
-        <div class="case-metric">
-          <div class="case-metric-num">3 Weeks → 4 Days</div>
-          <div class="case-metric-label">Month-End Close Recovery</div>
-        </div>
-        <div class="case-metric">
-          <div class="case-metric-num">4 Min → Seconds</div>
-          <div class="case-metric-label">Job Card Load Time</div>
-        </div>
-        <div class="case-metric">
-          <div class="case-metric-num">$4.2M</div>
-          <div class="case-metric-label">Visibility Restored in WIP</div>
-        </div>
-      </div>
-      <a href="/pages/bc-rescue-audit.html" class="btn btn-primary">See How a Rescue Audit Works</a>
-    </div>
-  </section>
-
-  <!-- ── TESTIMONIALS ──────────────────────────── -->
-  <section class="section bg-light" aria-labelledby="testimonials-heading">
-    <div class="container">
-      <div class="section-label">What Finance Leaders Say</div>
-      <h2 class="section-title" id="testimonials-heading">Real outcomes. Real clients.</h2>
-      <p class="section-sub">From broken BC environments recovered in weeks to AR automation cutting days sales outstanding by 15%.</p>
-      <div class="testimonials-grid">
-        <div class="testimonial-card">
-          <div class="stars" aria-label="5 stars">★★★★★</div>
-          <p class="testimonial-text">"BC Team's RAP tool cut our Days Sales Outstanding by 15% in under 60 days. Before RAP, our AR process was fully manual — statements took days to generate and cash flow forecasting was completely unreliable."</p>
-          <div class="testimonial-author">Sarah C.</div>
-          <div class="testimonial-role">Controller</div>
-        </div>
-        <div class="testimonial-card">
-          <div class="stars" aria-label="5 stars">★★★★★</div>
-          <p class="testimonial-text">"Taylor diagnosed issues in our BC setup that our previous partner missed for two years. Month-end went from 3 weeks to 4 days. The ROI on the rescue audit was immediate and undeniable."</p>
-          <div class="testimonial-author">David M.</div>
-          <div class="testimonial-role">General Manager</div>
-        </div>
-        <div class="testimonial-card">
-          <div class="stars" aria-label="5 stars">★★★★★</div>
-          <p class="testimonial-text">"We were running a $120M manufacturing operation on a BC environment that nobody fully understood. BC Team rebuilt our chart of accounts and workflows — our reporting is now actually trustworthy."</p>
-          <div class="testimonial-author">Finance Director</div>
-          <div class="testimonial-company">$120M Manufacturing Company</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ── RAP CALLOUT ───────────────────────────── -->
-  <section class="section" style="background:#fff;" aria-labelledby="rap-callout-heading">
-    <div class="container">
-      <div class="content-grid">
+      <div class="v3-hero-grid">
         <div>
-          <div class="section-label">Featured Product</div>
-          <h2 class="section-title" id="rap-callout-heading">Hire your first AR agent that lives inside Business Central.</h2>
-          <p style="color:var(--gray-mid);font-size:16px;line-height:1.8;margin-bottom:24px;">
-            RAP (Receivables Automation Platform) automates your entire AR collections process — statements, follow-ups, escalations, and cash flow forecasting — without leaving Business Central.
-          </p>
-          <ul class="feature-list">
-            <li>Automated statements with original invoices attached</li>
-            <li>Smart collections sequencing by aging bucket</li>
-            <li>Real-time cash flow forecasting from your AR pipeline</li>
-            <li>Live in 1 day — same-day value</li>
-            <li>Starting at $539/month, billed annually</li>
-          </ul>
-          <div style="margin-top:32px;">
-            <a href="/pages/rap.html" class="btn btn-primary">See RAP →</a>
+          <h1 id="hero-h1">Put AR, Bank Rec &amp; Cash Forecasting <span class="accent">on Autopilot Inside BC</span> — Live Tomorrow.</h1>
+          <p class="v3-hero-lead" id="hero-lead">Built by 19-year Business Central architect Taylor McEachnie. Install certified plug-and-play extensions that save 25+ finance hours/month — or let us fix your broken BC foundation in 48 hours.</p>
+
+          <div class="v3-hero-pills">
+            <a href="/pages/rap.html" class="v3-proof-pill"><span class="dot">✓</span><div><strong>RAP ($539/mo):</strong> Autonomous AR statements + 90-day cashflow forecast</div></a>
+            <a href="/pages/cardsense.html" class="v3-proof-pill"><span class="dot">✓</span><div><strong>CardSense ($149/mo):</strong> Auto-coded corporate cards + 15-min EZ Bank Rec</div></a>
+            <a href="/pages/iaas.html" class="v3-proof-pill"><span class="dot">✓</span><div><strong>IaaS ($2,500/mo):</strong> Turn a $100k ERP gamble into a predictable monthly plan</div></a>
+            <a href="/pages/bc-rescue-audit.html" class="v3-proof-pill"><span class="dot">✓</span><div><strong>$2,997 Diagnostic:</strong> 48-hr COA, Dimension &amp; Subledger health readout</div></a>
+          </div>
+
+          <div class="v3-hero-ctas">
+            <button type="button" class="v3-btn v3-btn-primary v3-btn-lg" onclick="openBookingModal('15-Min Live BC Screen-Share', 'rap')">Book 15-Min Live BC Screen-Share →</button>
+            <a href="#roi-calc" class="v3-btn v3-btn-ghost-dark v3-btn-lg">Calculate My Cash Recovery</a>
+          </div>
+
+          <div class="v3-hero-guarantee">
+            <span>🛡️</span>
+            <span><strong>30-Day 10-Hour ROI Guarantee on Apps:</strong> Save 10+ finance hours in Month 1 or pay $0 &amp; uninstall cleanly.</span>
           </div>
         </div>
-        <div class="stat-highlight">
-          <div class="stat-big">15%</div>
-          <div class="stat-big-label">Average DSO reduction</div>
-          <div class="stat-big-sub">Measured across RAP customers within 60 days of go-live</div>
-          <hr class="stat-divider">
-          <div class="stat-big" style="color:var(--blue);">1 Day</div>
-          <div class="stat-big-label">Time to first value</div>
-          <div class="stat-big-sub">From deployment to first automated statements going out</div>
-          <hr class="stat-divider">
-          <div class="stat-big" style="color:var(--yellow);font-size:42px;">$539<span style="font-size:20px;font-weight:700;color:var(--gray-mid);">/mo</span></div>
-          <div class="stat-big-label">Starting price (billed annually)</div>
-          <div class="stat-big-sub">Less than one hour of your finance team chasing invoices</div>
+
+        <div class="bc-window" aria-label="Interactive Business Central Product Preview">
+          <div class="bc-topbar">
+            <div class="bc-topbar-left">
+              <div class="ms-grid-icon"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+              <span>Dynamics 365 Business Central</span>
+              <span style="opacity:0.5;">|</span>
+              <span style="opacity:0.9;font-weight:400;">Seneca Industrial Corp.</span>
+            </div>
+            <span class="bc-env-badge">INTERACTIVE — CLICK TABS</span>
+          </div>
+
+          <div class="bc-tabs">
+            <button type="button" class="bc-tab active" id="tab-btn-rap" onclick="switchBcTab('rap')">💰 RAP: AR &amp; Cashflow</button>
+            <button type="button" class="bc-tab" id="tab-btn-cardsense" onclick="switchBcTab('cardsense')">💳 CardSense &amp; Bank Rec</button>
+            <button type="button" class="bc-tab" id="tab-btn-iaas" onclick="switchBcTab('iaas')">🏗️ IaaS ($2.5k/mo)</button>
+          </div>
+
+          <div class="bc-body">
+            <div class="bc-pane active" id="pane-rap">
+              <div class="bc-kpi-row">
+                <div class="bc-cue good"><div class="bc-cue-label">90-Day Predicted Inflow</div><div class="bc-cue-val" id="rap-kpi-cash">$1,482,900</div><div class="bc-cue-delta" id="rap-kpi-cash-sub">94.2% AI debtor confidence</div></div>
+                <div class="bc-cue warn" id="rap-dso-card"><div class="bc-cue-label">Current DSO</div><div class="bc-cue-val" id="rap-kpi-dso">54 Days</div><div class="bc-cue-delta" id="rap-kpi-dso-sub" style="color:#B45309;">14 overdue accounts queued</div></div>
+                <div class="bc-cue"><div class="bc-cue-label">Hours Saved / Mo</div><div class="bc-cue-val">22.5 hrs</div><div class="bc-cue-delta">Invoices auto-attached</div></div>
+              </div>
+              <div class="bc-table-card">
+                <div class="bc-table-hdr"><span>RAP Autonomous Collector Queue (Native BC Role Center)</span><span class="mono" style="color:#0078D4;">Live Sync</span></div>
+                <table class="bc-mini-table">
+                  <thead><tr><th>Customer</th><th>60+ Overdue</th><th>Predicted Pay</th><th>RAP Action</th></tr></thead>
+                  <tbody id="rap-tbody">
+                    <tr><td><strong>Apex Millwork Ltd.</strong></td><td class="mono">$64,800</td><td>4 Days (High)</td><td><span class="status-chip chip-amber">Queued: Tier-2 + 4 PDFs</span></td></tr>
+                    <tr><td><strong>Northern HVAC Supply</strong></td><td class="mono">$39,150</td><td>7 Days (Med)</td><td><span class="status-chip chip-amber">Queued: CFO Escalation</span></td></tr>
+                    <tr><td><strong>Great Lakes Packaging</strong></td><td class="mono">$28,400</td><td>Paid Today</td><td><span class="status-chip chip-green">✓ Collected Auto</span></td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="bc-action-bar">
+                <span id="rap-sim-msg"><strong>See Day-1 Automation:</strong> Dispatch statements with original PDF invoices attached.</span>
+                <button type="button" class="bc-sim-btn" id="rap-sim-btn" onclick="simulateRapRun()">▶ Run Autonomous AR Batch</button>
+              </div>
+            </div>
+
+            <div class="bc-pane" id="pane-cardsense">
+              <div class="bc-kpi-row">
+                <div class="bc-cue"><div class="bc-cue-label">Amex Corp Liability</div><div class="bc-cue-val">$24,610.40</div><div class="bc-cue-delta">Polarity-inverted (No -Asset math)</div></div>
+                <div class="bc-cue good"><div class="bc-cue-label">4-Tier Auto-GL Match</div><div class="bc-cue-val" id="cs-match-rate">96.4%</div><div class="bc-cue-delta">Dims + MCC auto-coded</div></div>
+                <div class="bc-cue good"><div class="bc-cue-label">EZ Bank Rec Variance</div><div class="bc-cue-val" id="cs-variance">$412.00</div><div class="bc-cue-delta" id="cs-var-sub" style="color:#B45309;">1 unmatched check line</div></div>
+              </div>
+              <div class="bc-table-card">
+                <div class="bc-table-hdr"><span>CardSense + Classic NAV EZ Bank Rec Worksheet</span><span class="mono" style="color:#107C10;">Zero-Fork Native</span></div>
+                <table class="bc-mini-table">
+                  <thead><tr><th>Statement Line</th><th>Amount</th><th>Auto G/L &amp; Dim Rule</th><th>Trace ID</th></tr></thead>
+                  <tbody>
+                    <tr><td><code>*SHELL OIL 4829*</code></td><td class="mono">$142.80</td><td>6420 Fuel · <code>DEPT:FIELD</code></td><td><span class="status-chip chip-green">APP-0104 ✓</span></td></tr>
+                    <tr><td><code>*AWS CLOUD US*</code></td><td class="mono">$1,290.00</td><td>6810 Hosting · <code>DEPT:IT</code></td><td><span class="status-chip chip-green">APP-0105 ✓</span></td></tr>
+                    <tr id="cs-unmatched-row"><td><code>CHK-0004891</code></td><td class="mono">$412.00</td><td>Pending Doc# Strip Match</td><td><span class="status-chip chip-amber">Unapplied</span></td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="bc-action-bar">
+                <span id="cs-sim-msg"><strong>Balancing Cockpit:</strong> Strip check prefixes &amp; lock $0.00 variance in 1 click.</span>
+                <button type="button" class="bc-sim-btn" id="cs-sim-btn" onclick="simulateCardSense()">⚡ Auto-Match &amp; Zero Variance</button>
+              </div>
+            </div>
+
+            <div class="bc-pane" id="pane-iaas">
+              <div class="bc-kpi-row">
+                <div class="bc-cue good"><div class="bc-cue-label">Month-End Close</div><div class="bc-cue-val">3.5 Days</div><div class="bc-cue-delta">Down from 19 days pre-rescue</div></div>
+                <div class="bc-cue good"><div class="bc-cue-label">Upfront ERP CapEx</div><div class="bc-cue-val">$0 Big SOW</div><div class="bc-cue-delta">$2,500/mo predictable IaaS</div></div>
+                <div class="bc-cue"><div class="bc-cue-label">RAP AR License</div><div class="bc-cue-val">Included</div><div class="bc-cue-delta">In Growth IaaS plans</div></div>
+              </div>
+              <div class="bc-table-card">
+                <div class="bc-table-hdr"><span>Taylor's Foundation Architecture Checklist (140+ BC Projects)</span><span class="status-chip chip-blue">19+ Yrs Senior-Led</span></div>
+                <table class="bc-mini-table">
+                  <thead><tr><th>Architecture Layer</th><th>Typical Big-VAR Setup</th><th>BC Team IaaS Standard</th></tr></thead>
+                  <tbody>
+                    <tr><td><strong>Chart of Accounts</strong></td><td style="color:#B91C1C;">Bloated 600-acct copy-paste</td><td><span class="status-chip chip-green">Lean COA + Smart Dimensions</span></td></tr>
+                    <tr><td><strong>Subledger ↔ G/L</strong></td><td style="color:#B91C1C;">Direct posting allowed (breaks)</td><td><span class="status-chip chip-green">Locked &amp; Reconciled Daily</span></td></tr>
+                    <tr><td><strong>Post-Go-Live Support</strong></td><td style="color:#B91C1C;">$250/hr change-order trap</td><td><span class="status-chip chip-green">Included Monthly in IaaS</span></td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="bc-action-bar">
+                <span><strong>Moving off QuickBooks, GP, or NAV?</strong> Skip the $100k upfront gamble.</span>
+                <a href="/pages/iaas.html" class="bc-sim-btn" style="text-decoration:none;">Explore $2,500/mo IaaS →</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="v3-trust-strip">
+        <span class="v3-trust-label">Trusted Across 140+ North American Finance &amp; Operations Teams:</span>
+        <div class="v3-trust-logos">
+          <img src="/assets/logo-natures-source.png" alt="Nature's Source">
+          <img src="/assets/logo-seneca.png" alt="Seneca Stainless">
+          <img src="/assets/logo-marketplace-events.png" alt="Marketplace Events">
+          <img src="/assets/logo-marcatus.png" alt="Marcatus QED">
+          <img src="/assets/logo-natures-signature.png" alt="Nature's Signature">
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ── BOTTOM CTA ────────────────────────────── -->
-  <section class="audit-section" aria-labelledby="cta-heading">
-    <div class="audit-grid">
-      <div>
-        <div class="section-label" style="color:rgba(255,255,255,0.4);">Get Started Today</div>
-        <h2 class="section-title" id="cta-heading" style="color:#fff;font-size:clamp(26px,3.5vw,40px);">Book a free 30-minute BC call with Taylor</h2>
-        <p style="color:rgba(255,255,255,0.6);font-size:16px;line-height:1.7;margin-top:12px;">
-          No sales pitch. No obligation. Taylor will look at your specific BC environment and tell you exactly what's working, what's not, and what the fastest path to improvement looks like.
-        </p>
+  <!-- 2. NATIVE BC APP SUITE + INTERACTIVE STACK BUILDER -->
+  <section class="v3-sec v3-sec-slate" id="apps-suite">
+    <div class="v3-container">
+      <div class="v3-sec-hdr">
+        <span class="v3-eyebrow">Track 1 · Plug-and-Play AppSource Extensions</span>
+        <h2>Hire Digital Finance Agents That Live Directly Inside Business Central.</h2>
+        <p>No external portals. No CSV exports. No replacing your Microsoft licensing partner. Install in 1 day and toggle multiple apps below to build your custom BC automation stack.</p>
       </div>
-      <a href="https://www.bcteam1.com/pages/book.html" target="_blank" rel="noopener" class="btn btn-primary btn-lg">Book Free Call →</a>
+
+      <div class="apps-grid">
+        <div class="app-card selected" id="card-rap">
+          <div>
+            <div class="app-card-top">
+              <span class="app-badge badge-live">● Live · AppSource Certified</span>
+              <div><div class="app-price-num">$539<span style="font-size:13px;font-weight:600;color:#64748B;">/mo</span></div><div class="app-price-sub">Billed annually ($674/mo monthly) · Growth $874/mo</div></div>
+            </div>
+            <h3>RAP — Receivables Automation Platform</h3>
+            <div class="app-hook">"Hire your first autonomous AR agent that lives in BC."</div>
+            <p class="app-desc">Built for Controllers &amp; CFOs tired of chasing overdue invoices across spreadsheets.</p>
+            <ul class="app-features">
+              <li>Scheduled AR statements with original PDF invoices auto-attached</li>
+              <li>30 / 60 / 90-day smart escalation workflows &amp; collector priority queue</li>
+              <li><strong>Real-Time Cash Flow Forecasting</strong> scored from actual debtor behavior</li>
+              <li>Live in 1 day — personally onboarded by Taylor McEachnie</li>
+            </ul>
+          </div>
+          <div class="app-card-footer">
+            <label class="stack-toggle-label"><input type="checkbox" checked onchange="updateStack()" data-price="539" data-hrs="20" data-name="RAP"> Include in My BC Stack</label>
+            <a href="/pages/rap.html" class="v3-btn v3-btn-secondary v3-btn-sm">Full RAP Details →</a>
+          </div>
+        </div>
+
+        <div class="app-card selected" id="card-cs">
+          <div>
+            <div class="app-card-top">
+              <span class="app-badge badge-early">★ Early Adopter Lock-In</span>
+              <div><div class="app-price-num">$149<span style="font-size:13px;font-weight:600;color:#64748B;">/mo</span></div><div class="app-price-sub">Starter (up to 10 cards) · Pro Unlimited $299/mo</div></div>
+            </div>
+            <h3>CardSense &amp; EZ Bank Rec</h3>
+            <div class="app-hook">"Turn a 2-day credit card &amp; bank rec nightmare into 15 minutes."</div>
+            <p class="app-desc">Fixes native BC's backwards negative-asset credit card math and rigid bank reconciliation screen.</p>
+            <ul class="app-features">
+              <li>Polarity inversion shows true Card Balance Owed &amp; Available Credit</li>
+              <li>4-Tier Auto G/L &amp; Dimension engine (Wildcards + History + MCC + Employee)</li>
+              <li><strong>Classic NAV Worksheet + Auto Doc#/Amount Match</strong> with $0.00 variance cockpit</li>
+              <li>Bi-directional Application Trace (<code class="mono">APP-0001</code>) &amp; 1-click Unapply</li>
+            </ul>
+          </div>
+          <div class="app-card-footer">
+            <label class="stack-toggle-label"><input type="checkbox" checked onchange="updateStack()" data-price="149" data-hrs="12" data-name="CardSense"> Include in My BC Stack</label>
+            <a href="/pages/cardsense.html" class="v3-btn v3-btn-secondary v3-btn-sm">See CardSense →</a>
+          </div>
+        </div>
+
+        <div class="app-card" id="card-agent">
+          <div>
+            <div class="app-card-top">
+              <span class="app-badge badge-ai">⚡ AI Payables Engine</span>
+              <div><div class="app-price-num">$249<span style="font-size:13px;font-weight:600;color:#64748B;">/mo</span></div><div class="app-price-sub">Starter · Growth $499/mo</div></div>
+            </div>
+            <h3>TMC Agent Docs — Autonomous AP</h3>
+            <div class="app-hook">"Zero-entry vendor invoices &amp; PO matching from your payables@ inbox."</div>
+            <p class="app-desc">Monitors M365 payables@ via Graph, blocks unapproved senders at $0 AI cost, and adapts to custom 50000+ fields.</p>
+            <ul class="app-features">
+              <li>2-stage Approved Vendor gatekeeper prevents rogue invoice creation</li>
+              <li>Creates BC Purchase Orders, AP Invoices, or updates <code class="mono">Qty. to Invoice</code></li>
+              <li>Auto-adapts to your PTE/ISV custom fields &amp; Dimensions without code forks</li>
+            </ul>
+          </div>
+          <div class="app-card-footer">
+            <label class="stack-toggle-label"><input type="checkbox" onchange="updateStack()" data-price="249" data-hrs="14" data-name="Agent Docs"> Include in My BC Stack</label>
+            <a href="/pages/cardsense.html#agent-docs" class="v3-btn v3-btn-secondary v3-btn-sm">Learn More →</a>
+          </div>
+        </div>
+
+        <div class="app-card" id="card-dms">
+          <div>
+            <div class="app-card-top">
+              <span class="app-badge badge-live">$0 Storage Markup</span>
+              <div><div class="app-price-num">$199<span style="font-size:13px;font-weight:600;color:#64748B;">/mo</span></div><div class="app-price-sub">Flat per tenant · Unlimited BC users</div></div>
+            </div>
+            <h3>TMC DMS — SharePoint Tree for BC</h3>
+            <div class="app-hook">"Never click blind '(2) Attachments' counts in Business Central again."</div>
+            <p class="app-desc">Shows standardized filenames inside an expandable BC tree while storing files cleanly in your own SharePoint.</p>
+            <ul class="app-features">
+              <li>Live BC tree view: <code class="mono">PO-123 Order.pdf</code>, <code class="mono">PO-123-PackSlip.pdf</code></li>
+              <li>Auto-organizes <code class="mono">Job → Purchase Orders → Packing Slips / Invoices</code></li>
+              <li>100% stored in your M365 SharePoint Online / Azure Blob ($0 storage markup)</li>
+            </ul>
+          </div>
+          <div class="app-card-footer">
+            <label class="stack-toggle-label"><input type="checkbox" onchange="updateStack()" data-price="199" data-hrs="8" data-name="TMC DMS"> Include in My BC Stack</label>
+            <a href="/pages/cardsense.html#tmc-dms" class="v3-btn v3-btn-secondary v3-btn-sm">Learn More →</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="stack-bar">
+        <div class="stack-metrics">
+          <div><div class="stack-metric-label">Selected BC Apps</div><div class="stack-metric-val" id="stack-names" style="font-size:17px;">RAP + CardSense (15% Multi-App Bundle)</div></div>
+          <div><div class="stack-metric-label">Est. Monthly Stack</div><div class="stack-metric-val" id="stack-total">$585/mo</div></div>
+          <div><div class="stack-metric-label">Manual Hours Eliminated</div><div class="stack-metric-val green" id="stack-hrs">~32 hrs/mo ($18,432/yr saved)</div></div>
+        </div>
+        <button type="button" class="v3-btn v3-btn-primary v3-btn-lg" onclick="openBookingModal('BC App Stack Demo: ' + document.getElementById('stack-names').textContent, 'rap')">Lock Bundle Pricing &amp; See Live →</button>
+      </div>
     </div>
   </section>
 
+  <!-- 3. IAAS ($2,500/MO) & $2,997 AUDIT WEDGE -->
+  <section class="v3-sec v3-sec-dark" id="iaas">
+    <div class="v3-container">
+      <div class="v3-sec-hdr">
+        <span class="v3-eyebrow blue">Track 2 · Implementations, IaaS &amp; ERP Rescues</span>
+        <h2>Why Gamble $100,000 Upfront on an ERP Project When You Can Subscribe to Outcomes From $2,500/mo?</h2>
+        <p>"The foundation determines everything." Big agencies assign junior consultants who click through Microsoft defaults and bill you twice when reporting breaks. BC Team flips the model.</p>
+      </div>
+
+      <div class="iaas-grid">
+        <div class="compare-card compare-old">
+          <div style="font-size:12px;font-weight:800;color:#F87171;text-transform:uppercase;letter-spacing:0.06em;">The Traditional VAR Trap</div>
+          <div class="price-giant" style="color:#CBD5E1;">$95k – $150k</div>
+          <div style="font-size:13px;color:#94A3B8;">Upfront SOW capital burned before Day-1 go-live</div>
+          <ul class="compare-list">
+            <li><span>✕</span><span>Senior partner sells the deal; junior consultant configures your General Ledger</span></li>
+            <li><span>✕</span><span>Default posting groups &amp; dimensions ruin margin reporting 12 months later</span></li>
+            <li><span>✕</span><span>Every post-launch fix triggers a new $225/hr Statement of Work</span></li>
+            <li><span>✕</span><span>Zero accountability once go-live sign-off is inked</span></li>
+          </ul>
+        </div>
+
+        <div class="compare-card compare-iaas">
+          <span class="iaas-ribbon">Flagship Subscription ERP</span>
+          <div style="font-size:12px;font-weight:800;color:var(--bc-blue);text-transform:uppercase;letter-spacing:0.06em;">BC Team Implementation-as-a-Service (IaaS)</div>
+          <div class="price-giant" style="color:#fff;">$2,500<span style="font-size:18px;font-weight:600;color:#94A3B8;"> / month</span></div>
+          <div style="font-size:13.5px;color:#86EFAC;font-weight:600;">$0 massive upfront cap-ex · Built for $5M–$75M businesses moving off QuickBooks, Sage, GP, or NAV</div>
+          <ul class="compare-list">
+            <li><span style="color:#4ADE80;font-weight:900;">✓</span><span><strong>Full Senior Implementation Included:</strong> COA architecture, dimensions, clean data migration &amp; role-based training led personally by Taylor</span></li>
+            <li><span style="color:#4ADE80;font-weight:900;">✓</span><span><strong>Ongoing Optimization &amp; Support Built In:</strong> Continuous BC release waves, reporting updates &amp; zero surprise change-order bills</span></li>
+            <li><span style="color:#4ADE80;font-weight:900;">✓</span><span><strong>RAP + CardSense Included</strong> in Growth IaaS plans ($8,256+/yr software value)</span></li>
+            <li><span style="color:#4ADE80;font-weight:900;">✓</span><span><strong>Aligned Incentives:</strong> Predictable monthly operating investment — we earn our seat every month</span></li>
+          </ul>
+          <div style="display:flex;gap:12px;flex-wrap:wrap;">
+            <button type="button" class="v3-btn v3-btn-primary v3-btn-lg" onclick="openBookingModal('IaaS ($2,500/mo) Implementation Scoping', 'consulting')">Check IaaS Eligibility (15 Min) →</button>
+            <a href="/pages/iaas.html" class="v3-btn v3-btn-ghost-dark v3-btn-lg">See Full IaaS Breakdown →</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="wedge-banner">
+        <div>
+          <div style="color:var(--bc-yellow);font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:0.06em;margin-bottom:6px;">🚑 Already Live on a Messy or Slow Business Central Environment?</div>
+          <h3 style="font-size:22px;margin-bottom:8px;">Start With Our 48-Hour BC Foundation &amp; Subledger Audit — $2,997 Flat</h3>
+          <p style="font-size:14px;color:#CBD5E1;line-height:1.6;">Month-end taking 3 weeks? Job cards taking minutes to load? Subledgers not tying to G/L? Taylor personally inspects your Posting Groups, Dimensions, and bottlenecks and delivers a <strong>Red / Yellow / Green Executive Fix Scorecard</strong>. <strong>100% of your $2,997 fee is credited</strong> toward any Rescue Sprint or IaaS plan.</p>
+        </div>
+        <div>
+          <a href="/pages/bc-rescue-audit.html" class="v3-btn v3-btn-green v3-btn-lg" style="width:100%;">See 48-Hr Foundation Audit →</a>
+          <div style="font-size:11.5px;color:#94A3B8;margin-top:8px;text-align:center;">Case result: $40M Contractor went from 3-week close → 4 days</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. INTERACTIVE CFO ROI CALCULATOR -->
+  <section class="v3-sec" id="roi-calc">
+    <div class="v3-container">
+      <div class="v3-sec-hdr">
+        <span class="v3-eyebrow">Interactive CFO Business Case</span>
+        <h2>See Exactly How Much Cash Is Trapped in Your Current BC Setup.</h2>
+        <p>Drag the sliders to model your working capital recovery and annual finance hours saved across RAP &amp; CardSense — then unlock the 1-page CFO summary guide instantly.</p>
+      </div>
+
+      <div class="calc-shell">
+        <div class="calc-inputs">
+          <div class="slider-group">
+            <div class="slider-hdr"><span>Active Accounts Receivable Balance</span><span class="slider-val" id="lbl-ar">$6,500,000</span></div>
+            <input type="range" id="rng-ar" min="500000" max="25000000" step="500000" value="6500000" oninput="runCalc()">
+          </div>
+          <div class="slider-group">
+            <div class="slider-hdr"><span>Current Days Sales Outstanding (DSO)</span><span class="slider-val" id="lbl-dso">52 Days</span></div>
+            <input type="range" id="rng-dso" min="28" max="90" step="1" value="52" oninput="runCalc()">
+          </div>
+          <div class="slider-group" style="margin-bottom:10px;">
+            <div class="slider-hdr"><span>Finance Hours/Mo on Manual AR + Bank/Card Rec</span><span class="slider-val" id="lbl-hrs">28 hrs / mo</span></div>
+            <input type="range" id="rng-hrs" min="6" max="80" step="2" value="28" oninput="runCalc()">
+          </div>
+          <div style="background:var(--slate-50);border:1px solid var(--slate-200);border-radius:10px;padding:12px 14px;font-size:12.5px;color:var(--slate-600);margin-top:18px;line-height:1.55;">
+            <strong>Conservative Benchmark Math:</strong> Assumes a 12% DSO reduction within 60 days (BC Team client average is 15%) + 75% clerical time elimination across RAP ($539/mo) &amp; CardSense ($149/mo) at $48/hr loaded accounting cost.
+          </div>
+        </div>
+
+        <div class="calc-outputs">
+          <div>
+            <div style="font-size:12px;text-transform:uppercase;letter-spacing:0.07em;color:#94A3B8;font-weight:700;">Working Capital Unlocked in 60 Days</div>
+            <div class="calc-big-num" id="out-cash">+$780,000</div>
+            <div class="calc-subgrid">
+              <div class="calc-mini-box"><div style="font-size:11px;color:#94A3B8;">Hours Reclaimed / Yr</div><div style="font-size:20px;font-weight:800;margin-top:2px;" id="out-hrs">252 hrs/yr</div></div>
+              <div class="calc-mini-box"><div style="font-size:11px;color:#94A3B8;">Year-1 ROI vs RAP+CardSense</div><div style="font-size:20px;font-weight:800;color:var(--bc-yellow);margin-top:2px;" id="out-roi">9.5x ROI</div></div>
+            </div>
+          </div>
+
+          <div class="lead-inline-form" id="calc-lead-box">
+            <div style="font-size:13px;font-weight:700;color:#fff;">📄 Email Me the CFO AR Cost &amp; Cash Recovery Guide (Instant PDF)</div>
+            <form class="lead-inline-row" onsubmit="submitCalcLead(event)">
+              <input type="email" id="calc-email" placeholder="controller@yourcompany.com" required>
+              <input type="text" id="calc-hp" name="website" style="display:none;" tabindex="-1" autocomplete="off">
+              <button type="submit" class="v3-btn v3-btn-primary v3-btn-sm" id="calc-submit-btn">Send My Report →</button>
+            </form>
+            <div id="calc-err" style="display:none;color:#FCA5A5;font-size:12px;margin-top:6px;"></div>
+            <div style="font-size:11px;color:#94A3B8;margin-top:7px;">CASL-compliant · Instant PDF unlock + email copy · Unsubscribe anytime.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. CLIENT OUTCOMES -->
+  <section class="v3-sec v3-sec-slate" id="case-study">
+    <div class="v3-container">
+      <div class="v3-sec-hdr">
+        <span class="v3-eyebrow">Proven North American Results</span>
+        <h2>Real Outcomes Across $10M–$120M Finance &amp; Operations Teams.</h2>
+        <p>From broken Business Central implementations rescued in days to autonomous AR cutting Days Sales Outstanding by 15%.</p>
+      </div>
+      <div class="testimonials-grid">
+        <div class="testimonial-card"><div class="stars" aria-label="5 stars">★★★★★</div><p class="testimonial-text">"BC Team's RAP tool cut our Days Sales Outstanding by 15% in under 60 days. Before RAP, our AR process was fully manual — statements took days to generate and cash flow forecasting was completely unreliable."</p><div class="testimonial-author">Sarah C.</div><div class="testimonial-role">Controller</div></div>
+        <div class="testimonial-card"><div class="stars" aria-label="5 stars">★★★★★</div><p class="testimonial-text">"Taylor diagnosed issues in our BC setup that our previous partner missed for two years. Month-end went from 3 weeks to 4 days. The ROI on the rescue audit was immediate and undeniable."</p><div class="testimonial-author">David M.</div><div class="testimonial-role">General Manager · $40M General Contractor</div></div>
+        <div class="testimonial-card"><div class="stars" aria-label="5 stars">★★★★★</div><p class="testimonial-text">"We were running a $120M manufacturing operation on a BC environment that nobody fully understood. BC Team rebuilt our chart of accounts and workflows — our reporting is now actually trustworthy."</p><div class="testimonial-author">Finance Director</div><div class="testimonial-company">$120M Manufacturing Operation</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. TAYLOR MCEACHNIE AUTHORITY -->
+  <section class="v3-sec" id="founder">
+    <div class="v3-container">
+      <div class="founder-grid">
+        <div class="founder-photo-card">
+          <img src="/assets/taylor.jpg" alt="Taylor McEachnie — President & CEO, BC Team" loading="lazy">
+          <button type="button" class="loom-overlay-btn" onclick="openBookingModal('15-Min Live BC Walkthrough with Taylor', 'rap')">
+            <div class="play-circle">▶</div>
+            <div><div style="font-size:12.5px;font-weight:800;">Book a Raw 15-Min BC Screen-Share</div><div style="font-size:11px;color:#94A3B8;">Live Business Central sandbox · Zero slide decks</div></div>
+          </button>
+        </div>
+        <div>
+          <span class="v3-eyebrow">19+ Years Inside Dynamics NAV &amp; Business Central</span>
+          <h2 style="font-size:clamp(26px,3vw,36px);margin-bottom:14px;">"The Foundation Determines Everything."</h2>
+          <p style="font-size:16px;color:var(--slate-600);margin-bottom:16px;line-height:1.7;">Most ERP partners optimize for how fast they can hand over the keys and bill milestones. Two years later, your Controller is buried in Excel workarounds, month-end takes three weeks, and nobody trusts the numbers.</p>
+          <p style="font-size:16px;color:var(--slate-600);margin-bottom:24px;line-height:1.7;">When you work with <strong>BC Team</strong>, you don't get passed to a junior helpdesk. You get 19+ years of battle-tested Business Central architecture across 140+ North American manufacturing, wholesale, construction, and multi-entity finance environments — backed by certified native extensions that eliminate manual accounting work on Day 1.</p>
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:26px;">
+            <div style="background:var(--slate-50);border:1px solid var(--slate-200);padding:14px;border-radius:12px;"><div style="font-size:22px;font-weight:800;color:var(--slate-900);">3 Wks → 4 Days</div><div style="font-size:12px;color:var(--slate-500);">$40M Contractor Close Rescue</div></div>
+            <div style="background:var(--slate-50);border:1px solid var(--slate-200);padding:14px;border-radius:12px;"><div style="font-size:22px;font-weight:800;color:var(--slate-900);">15% DSO Cut</div><div style="font-size:12px;color:var(--slate-500);">Within 60 Days of RAP Go-Live</div></div>
+            <div style="background:var(--slate-50);border:1px solid var(--slate-200);padding:14px;border-radius:12px;"><div style="font-size:22px;font-weight:800;color:var(--slate-900);">$4.2M WIP</div><div style="font-size:12px;color:var(--slate-500);">Cash Flow Visibility Restored</div></div>
+          </div>
+          <div style="display:flex;gap:12px;flex-wrap:wrap;">
+            <button type="button" class="v3-btn v3-btn-primary v3-btn-lg" onclick="openBookingModal('15-Min Direct BC Triage with Taylor', 'consulting')">Book 15-Min BC Triage With Taylor →</button>
+            <a href="/pages/about.html" class="v3-btn v3-btn-secondary v3-btn-lg">About Taylor McEachnie →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
 </main>
 
 <div id="footer-placeholder"></div>
@@ -360,6 +598,128 @@
 <script>
   renderNavbar('home');
   renderFooter();
+
+  function setBuyerIntent(mode) {
+    document.getElementById('intent-existing').classList.toggle('active', mode === 'existing');
+    document.getElementById('intent-migrating').classList.toggle('active', mode === 'migrating');
+    const h1 = document.getElementById('hero-h1');
+    const lead = document.getElementById('hero-lead');
+    if (mode === 'existing') {
+      h1.innerHTML = 'Put AR, Bank Rec &amp; Cash Forecasting <span class="accent">on Autopilot Inside BC</span> — Live Tomorrow.';
+      lead.textContent = 'Built by 19-year Business Central architect Taylor McEachnie. Install certified plug-and-play extensions that save 25+ finance hours/month — or let us fix your broken BC foundation in 48 hours.';
+      switchBcTab('rap');
+    } else {
+      h1.innerHTML = 'Turn a $100,000 Business Central Implementation Into <span class="accent">$2,500/Month</span> — Done Right Day One.';
+      lead.textContent = 'Moving off QuickBooks, Sage, GP, or Dynamics NAV? Skip big-agency junior consultants and massive upfront SOWs. Get veteran BC architecture, migration, ongoing support & RAP included.';
+      switchBcTab('iaas');
+    }
+  }
+
+  function switchBcTab(tab) {
+    ['rap', 'cardsense', 'iaas'].forEach(k => {
+      document.getElementById('tab-btn-' + k).classList.toggle('active', k === tab);
+      document.getElementById('pane-' + k).classList.toggle('active', k === tab);
+    });
+  }
+
+  let rapRan = false;
+  function simulateRapRun() {
+    rapRan = !rapRan;
+    const dsoVal = document.getElementById('rap-kpi-dso');
+    const dsoSub = document.getElementById('rap-kpi-dso-sub');
+    const dsoCard = document.getElementById('rap-dso-card');
+    const cashVal = document.getElementById('rap-kpi-cash');
+    const tbody = document.getElementById('rap-tbody');
+    const msg = document.getElementById('rap-sim-msg');
+    const btn = document.getElementById('rap-sim-btn');
+    if (rapRan) {
+      dsoVal.textContent = '41 Days (-24%)';
+      dsoSub.textContent = '✓ +$312,000 working capital freed';
+      dsoSub.style.color = '#107C10';
+      dsoCard.classList.remove('warn'); dsoCard.classList.add('good');
+      cashVal.textContent = '$1,794,900';
+      tbody.innerHTML = '<tr><td><strong>Apex Millwork Ltd.</strong></td><td class="mono">$64,800</td><td>Promise Logged: Fri</td><td><span class="status-chip chip-green">✓ Sent + 4 Invoices PDF</span></td></tr><tr><td><strong>Northern HVAC Supply</strong></td><td class="mono">$39,150</td><td>ACH Scheduled</td><td><span class="status-chip chip-green">✓ Sent + Escalation</span></td></tr><tr><td><strong>Great Lakes Packaging</strong></td><td class="mono">$28,400</td><td>Paid Today</td><td><span class="status-chip chip-green">✓ Posted to Cash Rcpt</span></td></tr>';
+      msg.innerHTML = '<strong>✓ 14 Statements + 38 Invoice PDFs Dispatched!</strong> 90-day cash forecast updated live.';
+      btn.textContent = '↺ Reset Simulation';
+    } else {
+      dsoVal.textContent = '54 Days';
+      dsoSub.textContent = '14 overdue accounts queued';
+      dsoSub.style.color = '#B45309';
+      dsoCard.classList.add('warn'); dsoCard.classList.remove('good');
+      cashVal.textContent = '$1,482,900';
+      msg.innerHTML = '<strong>See Day-1 Automation:</strong> Dispatch statements with original PDF invoices attached.';
+      btn.textContent = '▶ Run Autonomous AR Batch';
+    }
+  }
+
+  function simulateCardSense() {
+    document.getElementById('cs-variance').textContent = '$0.00 ✓';
+    document.getElementById('cs-var-sub').textContent = 'Ready to Post Bank Rec';
+    document.getElementById('cs-var-sub').style.color = '#107C10';
+    document.getElementById('cs-match-rate').textContent = '100.0%';
+    document.getElementById('cs-unmatched-row').innerHTML = '<td><code>CHK-0004891 → 4891</code></td><td class="mono">$412.00</td><td>Matched Check Ledger #4891</td><td><span class="status-chip chip-green">APP-0106 ✓</span></td>';
+    document.getElementById('cs-sim-msg').innerHTML = '<strong>✓ $0.00 Variance Locked!</strong> Check prefix stripped &amp; traced via <code>APP-0106</code>.';
+    document.getElementById('cs-sim-btn').textContent = '✓ Balanced ($0.00)';
+  }
+
+  function updateStack() {
+    const checks = Array.from(document.querySelectorAll('.app-card input[type="checkbox"]'));
+    let rawPrice = 0, totalHrs = 0;
+    const names = [];
+    checks.forEach(cb => {
+      cb.closest('.app-card').classList.toggle('selected', cb.checked);
+      if (cb.checked) { rawPrice += Number(cb.dataset.price); totalHrs += Number(cb.dataset.hrs); names.push(cb.dataset.name); }
+    });
+    const finalPrice = Math.round(rawPrice * (names.length >= 2 ? 0.85 : 1.0));
+    const annualSavings = totalHrs * 12 * 48;
+    document.getElementById('stack-names').textContent = names.length === 0 ? 'Select at least 1 BC App above' : names.join(' + ') + (names.length >= 2 ? ' (15% Multi-App Bundle)' : '');
+    document.getElementById('stack-total').textContent = '$' + finalPrice.toLocaleString() + '/mo';
+    document.getElementById('stack-hrs').textContent = '~' + totalHrs + ' hrs/mo ($' + annualSavings.toLocaleString() + '/yr saved)';
+  }
+
+  function runCalc() {
+    const ar = Number(document.getElementById('rng-ar').value);
+    const dso = Number(document.getElementById('rng-dso').value);
+    const hrs = Number(document.getElementById('rng-hrs').value);
+    document.getElementById('lbl-ar').textContent = '$' + ar.toLocaleString();
+    document.getElementById('lbl-dso').textContent = dso + ' Days';
+    document.getElementById('lbl-hrs').textContent = hrs + ' hrs / mo';
+    const cashUnlocked = Math.round(ar * 0.12);
+    const annualHrsSaved = Math.round(hrs * 0.75 * 12);
+    const roiMultiple = Math.max(1.5, (((annualHrsSaved * 48) + cashUnlocked * 0.07) / (585 * 12))).toFixed(1);
+    document.getElementById('out-cash').textContent = '+$' + cashUnlocked.toLocaleString();
+    document.getElementById('out-hrs').textContent = annualHrsSaved + ' hrs/yr';
+    document.getElementById('out-roi').textContent = roiMultiple + 'x Year-1 ROI';
+  }
+
+  async function submitCalcLead(e) {
+    e.preventDefault();
+    const email = document.getElementById('calc-email').value.trim();
+    const hp = document.getElementById('calc-hp').value;
+    const btn = document.getElementById('calc-submit-btn');
+    const errEl = document.getElementById('calc-err');
+    if (!email) return;
+    errEl.style.display = 'none'; btn.disabled = true; btn.textContent = 'Sending…';
+    const arVal = document.getElementById('lbl-ar').textContent;
+    const dsoVal = document.getElementById('lbl-dso').textContent;
+    const cash = document.getElementById('out-cash').textContent;
+    try {
+      const r = await fetch('/api/leads', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email, name: 'ROI Calc (' + arVal + ' AR, ' + dsoVal + ')', leadMagnet: 'roi-memo', postSlug: 'homepage-roi-calculator', website: hp })
+      });
+      const data = await r.json();
+      if (!r.ok) throw new Error(data.error || 'Please enter a valid work email.');
+      document.getElementById('calc-lead-box').innerHTML = '<div style="color:#4ADE80;font-weight:800;font-size:14px;margin-bottom:6px;">✓ Unlocked for ' + email.replace(/[<>&"\x27]/g, '') + '!</div><div style="font-size:12.5px;color:#CBD5E1;margin-bottom:10px;">Your ' + cash + ' Working Capital &amp; AR Cost Guide has been emailed — or open it right now:</div><div style="display:flex;gap:8px;flex-wrap:wrap;"><a href="' + data.downloadUrl + '" target="_blank" rel="noopener" class="v3-btn v3-btn-green v3-btn-sm">Download CFO Guide PDF →</a><button type="button" class="v3-btn v3-btn-ghost-dark v3-btn-sm" onclick="openBookingModal(\x27Review My ' + cash + ' Cash Recovery Model\x27, \x27rap\x27)">Book 15-Min Walkthrough →</button></div>';
+    } catch (err) {
+      errEl.textContent = err.message || 'Could not send right now. Please try again.';
+      errEl.style.display = 'block'; btn.disabled = false; btn.textContent = 'Send My Report →';
+    }
+  }
+
+  updateStack();
+  runCalc();
 </script>
 
 </body>

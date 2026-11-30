@@ -29,6 +29,18 @@ const LEAD_MAGNETS = {
     file: '/assets/leadmagnets/rap-ar-automation-cost-calculator-guide.pdf',
     title: 'The Real Cost of Manual AR Follow-Up',
   },
+  'cardsense': {
+    file: '/assets/leadmagnets/bc-optimization-health-check-checklist.pdf',
+    title: 'Business Central Bank Rec & Corporate Card Close Checklist',
+  },
+  'iaas': {
+    file: '/assets/leadmagnets/bc-implementation-readiness-checklist.pdf',
+    title: 'IaaS ($2,500/mo) & Business Central Implementation Readiness Guide',
+  },
+  'roi-memo': {
+    file: '/assets/leadmagnets/rap-ar-automation-cost-calculator-guide.pdf',
+    title: 'CFO Working Capital & AR Automation Business Case',
+  },
 };
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;

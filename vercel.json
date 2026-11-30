@@ -77,6 +77,26 @@
       "permanent": false
     },
     {
+      "source": "/cardsense",
+      "destination": "/pages/cardsense.html",
+      "permanent": false
+    },
+    {
+      "source": "/apps",
+      "destination": "/pages/cardsense.html",
+      "permanent": false
+    },
+    {
+      "source": "/iaas",
+      "destination": "/pages/iaas.html",
+      "permanent": false
+    },
+    {
+      "source": "/book",
+      "destination": "/pages/book.html",
+      "permanent": false
+    },
+    {
       "source": "/rescue",
       "destination": "/pages/bc-rescue-audit.html",
       "permanent": false
