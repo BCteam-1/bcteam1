@@ -697,7 +697,7 @@
     // Preselect from ?session=rescue|rap|implementation|optimization|health-check
     (function () {
       const key = new URLSearchParams(location.search).get('session');
-      if (key) applyService(key);
+      applyService(serviceLabels[key] ? key : 'health-check');
     })();
 
     // "Have a question first?" form -> /api/contact (delivered to sales@bcteam1.com)
