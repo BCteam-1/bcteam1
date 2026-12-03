@@ -540,7 +540,7 @@
             </div>
           </div>
           <div class="booking-tag">FREE · No Obligation</div>
-          <div class="sub" style="width:100%;">Prefer to talk first? <a href="mailto:sales@bcteam1.com" style="color:#60a5fa;">sales@bcteam1.com</a> · <a href="tel:+12267477679" style="color:#60a5fa;">+1 (226) 747-7679</a></div>
+          <div class="sub" style="width:100%;color:#cbd5e1;font-size:0.85rem;">Prefer to talk first? <a href="mailto:sales@bcteam1.com" style="color:#60a5fa;">sales@bcteam1.com</a> · <a href="tel:+12267477679" style="color:#60a5fa;">+1 (226) 747-7679</a></div>
         </div>
         <div class="iframe-container">
           <iframe
@@ -551,6 +551,7 @@
             loading="lazy"
           ></iframe>
         </div>
+        <p style="text-align:center;margin:12px 0 0;font-size:0.85rem;color:#cbd5e1;">Calendar not loading? <a id="booking-newtab" href="https://outlook.office.com/book/TheBCTeam@bcteam1.com/" target="_blank" rel="noopener" style="color:#60a5fa;">Open the booking page in a new tab</a></p>
       </div>
     </div>
   </section>
@@ -662,7 +663,7 @@
       'rescue':        null,
       'implementation':null,
       'optimization':  null,
-      'rap':           'https://outlook.office.com/book/RAPDemo@bcteam1.com/s/oJIITW3tvU6B_Uprrd6WAA2'
+      'rap':           'https://bookings.cloud.microsoft/bookwithme/user/967e79d8f26a4e68804ebfded6c26294@bcteam1.com/meetingtype/ltNZgRu68E65KQQeXq6whA2?anonymous&ismsaljsauthenabled&ep=mcard'
     };
 
     function applyService(key) {
@@ -672,6 +673,8 @@
       const iframe = document.getElementById('booking-iframe');
       const target = serviceUrls[key] || DEFAULT_BOOKING_URL;
       if (iframe.getAttribute('src') !== target) iframe.setAttribute('src', target);
+      const nt = document.getElementById('booking-newtab');
+      if (nt) nt.setAttribute('href', target);
     }
 
     function selectService(card, key) {
