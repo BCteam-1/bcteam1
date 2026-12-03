@@ -551,7 +551,12 @@
             loading="lazy"
           ></iframe>
         </div>
-        <p style="text-align:center;margin:12px 0 0;font-size:0.85rem;color:#cbd5e1;">Calendar not loading? <a id="booking-newtab" href="https://outlook.office.com/book/TheBCTeam@bcteam1.com/" target="_blank" rel="noopener" style="color:#60a5fa;">Open the booking page in a new tab</a></p>
+        <div id="booking-cta" style="display:none;text-align:center;padding:56px 24px;background:#f1f5f9;">
+          <p style="margin:0 0 8px;font-size:1.15rem;font-weight:700;color:#0f172a;">Pick a time that suits you</p>
+          <p style="margin:0 0 24px;color:#475569;">The calendar opens in a new tab and shows Taylor's live availability. You'll get a Microsoft Teams invite by email.</p>
+          <a id="booking-cta-btn" href="#" target="_blank" rel="noopener" style="display:inline-block;background:#2563eb;color:#fff;font-weight:700;padding:14px 32px;border-radius:8px;text-decoration:none;">Choose a Time →</a>
+        </div>
+        <p id="booking-fallback" style="text-align:center;margin:12px 0 0;font-size:0.85rem;color:#475569;">Calendar not loading? <a id="booking-newtab" href="https://outlook.office.com/book/TheBCTeam@bcteam1.com/" target="_blank" rel="noopener" style="color:#2563eb;">Open the booking page in a new tab</a></p>
       </div>
     </div>
   </section>
@@ -672,7 +677,13 @@
       document.getElementById('booking-title').textContent = serviceLabels[key];
       const iframe = document.getElementById('booking-iframe');
       const target = serviceUrls[key] || DEFAULT_BOOKING_URL;
-      if (iframe.getAttribute('src') !== target) iframe.setAttribute('src', target);
+      // Personal Bookings pages (bookwithme) refuse to load inside an iframe, so show a button instead.
+      const noEmbed = target.indexOf('bookwithme') !== -1;
+      document.querySelector('.iframe-container').style.display = noEmbed ? 'none' : '';
+      document.getElementById('booking-cta').style.display = noEmbed ? 'block' : 'none';
+      document.getElementById('booking-fallback').style.display = noEmbed ? 'none' : '';
+      document.getElementById('booking-cta-btn').setAttribute('href', target);
+      if (!noEmbed && iframe.getAttribute('src') !== target) iframe.setAttribute('src', target);
       const nt = document.getElementById('booking-newtab');
       if (nt) nt.setAttribute('href', target);
     }
