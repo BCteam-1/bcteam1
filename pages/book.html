@@ -6,7 +6,7 @@
   <link rel="icon" type="image/x-icon" href="/assets/favicon.ico">
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png">
   <title>Book a Free Business Central Call with Taylor | BC Team</title>
-  <meta name="description" content="Book a free 30-minute call with Taylor McEachnie — Business Central implementation, rescue audit, optimization, or RAP AR automation." />
+  <meta name="description" content="Book a free call with Taylor McEachnie — Business Central implementation, rescue audit, optimization, or RAP AR automation." />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://www.bcteam1.com/pages/book.html" />
 
@@ -43,6 +43,7 @@
   </section>
 
   <section class="bk-grid" id="booking-embed">
+    <!-- Option 1: Fast Request Form -->
     <div class="bk-panel">
       <div style="font-size:11.5px;font-weight:800;color:var(--bc-red);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Option 1 · Fastest (30 Seconds)</div>
       <h2 style="font-size:22px;margin-bottom:6px;">Request a Priority Teams Invite</h2>
@@ -50,10 +51,10 @@
 
       <div style="font-size:12px;font-weight:700;color:var(--slate-700);">1. What are we looking at together?</div>
       <div class="bk-topic-pills" id="pageTopicGrid">
-        <button type="button" class="bk-topic-pill active" data-key="rap" onclick="selectPageTopic(this, 'rap')">💰 RAP / CardSense Live Demo (15m)</button>
+        <button type="button" class="bk-topic-pill" data-key="rap" onclick="selectPageTopic(this, 'rap')">💰 RAP / CardSense Live Demo (15m)</button>
         <button type="button" class="bk-topic-pill" data-key="iaas" onclick="selectPageTopic(this, 'iaas')">🏗️ IaaS ($2,500/mo) Scoping</button>
         <button type="button" class="bk-topic-pill" data-key="rescue" onclick="selectPageTopic(this, 'rescue')">🚑 $2,997 48-Hr Foundation Audit</button>
-        <button type="button" class="bk-topic-pill" data-key="health-check" onclick="selectPageTopic(this, 'health-check')">⚙️ BC Implementation / Optimization</button>
+        <button type="button" class="bk-topic-pill active" data-key="health-check" onclick="selectPageTopic(this, 'health-check')">⚙️ Free BC Health Check (30m)</button>
       </div>
 
       <form id="page-fast-form" onsubmit="submitPageFastBook(event)">
@@ -83,15 +84,25 @@
       </div>
     </div>
 
+    <!-- Option 2: Live Calendar -->
     <div class="bk-panel" style="padding:0;overflow:hidden;">
       <div style="background:var(--navy-900);color:#fff;padding:16px 22px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
         <div>
           <div style="font-size:11px;font-weight:800;color:#7DD3FC;text-transform:uppercase;letter-spacing:0.06em;">Option 2 · Live Calendar</div>
           <div style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:16px;">Pick an Exact Slot on Microsoft Bookings</div>
         </div>
-        <a id="direct-ms-link" href="https://outlook.office.com/book/RAPDemo@bcteam1.com/s/oJIITW3tvU6B_Uprrd6WAA2" target="_blank" rel="noopener" style="font-size:12px;color:#86EFAC;font-weight:700;text-decoration:underline;">Open Full-Screen Calendar ↗</a>
+        <a id="direct-ms-link" href="https://bookings.cloud.microsoft/bookwithme/user/967e79d8f26a4e68804ebfded6c26294@bcteam1.com/meetingtype/p4NF1CrDFESyzNCsjtj0aQ2?anonymous&amp;ismsaljsauthenabled&amp;ep=mcard" target="_blank" rel="noopener" style="font-size:12px;color:#86EFAC;font-weight:700;text-decoration:underline;">Open Full-Screen Calendar ↗</a>
       </div>
-      <iframe id="booking-iframe" src="https://outlook.office.com/book/RAPDemo@bcteam1.com/s/oJIITW3tvU6B_Uprrd6WAA2" title="Book a session with Taylor McEachnie" style="width:100%;height:650px;border:none;display:block;" loading="lazy"></iframe>
+
+      <div id="booking-cta" style="text-align:center;padding:56px 24px;background:var(--slate-50);border-top:1px solid var(--slate-200);">
+        <div style="font-size:36px;margin-bottom:12px;">📅</div>
+        <h3 id="booking-cta-title" style="font-size:1.25rem;font-weight:800;color:var(--navy-900);margin-bottom:8px;">Choose a Time on Taylor's Live Calendar</h3>
+        <p style="max-width:440px;margin:0 auto 24px;font-size:14px;color:var(--slate-600);line-height:1.6;">Opens Taylor's personal Microsoft 365 calendar in a new tab showing live availability. Immediate Teams confirmation invite sent upon booking.</p>
+        <a id="booking-cta-btn" href="https://bookings.cloud.microsoft/bookwithme/user/967e79d8f26a4e68804ebfded6c26294@bcteam1.com/meetingtype/p4NF1CrDFESyzNCsjtj0aQ2?anonymous&amp;ismsaljsauthenabled&amp;ep=mcard" target="_blank" rel="noopener" class="v3-btn v3-btn-primary v3-btn-lg" style="display:inline-block;padding:14px 32px;text-decoration:none;">Choose a Time on Live Calendar →</a>
+        <p style="margin-top:18px;font-size:12px;color:var(--slate-500);">Direct sync with Taylor's calendar · No double bookings · Teams invite included</p>
+      </div>
+
+      <iframe id="booking-iframe" src="" title="Book a session with Taylor McEachnie" style="display:none;width:100%;height:650px;border:none;" loading="lazy"></iframe>
     </div>
   </section>
 </main>
@@ -103,33 +114,50 @@
   renderFooter();
 
   const BOOKING_URLS = {
-    'rap':           'https://outlook.office.com/book/RAPDemo@bcteam1.com/s/oJIITW3tvU6B_Uprrd6WAA2',
-    'iaas':          'https://outlook.office.com/book/TheBCTeam@bcteam1.com/',
-    'rescue':        'https://outlook.office.com/book/TheBCTeam@bcteam1.com/',
-    'health-check':  'https://outlook.office.com/book/TheBCTeam@bcteam1.com/',
-    'implementation':'https://outlook.office.com/book/TheBCTeam@bcteam1.com/',
-    'optimization':  'https://outlook.office.com/book/TheBCTeam@bcteam1.com/'
+    'health-check':  'https://bookings.cloud.microsoft/bookwithme/user/967e79d8f26a4e68804ebfded6c26294@bcteam1.com/meetingtype/p4NF1CrDFESyzNCsjtj0aQ2?anonymous&ismsaljsauthenabled&ep=mcard',
+    'rescue':        'https://bookings.cloud.microsoft/bookwithme/user/967e79d8f26a4e68804ebfded6c26294@bcteam1.com/meetingtype/FI4PsJ3hFkSVm9cVZgQq7Q2?anonymous&ismsaljsauthenabled&ep=mcard',
+    'implementation':'https://bookings.cloud.microsoft/bookwithme/user/967e79d8f26a4e68804ebfded6c26294@bcteam1.com/meetingtype/3psgMpTDr02Y7fxMgX3axg2?anonymous&ismsaljsauthenabled&ep=mcard',
+    'optimization':  'https://bookings.cloud.microsoft/bookwithme/user/967e79d8f26a4e68804ebfded6c26294@bcteam1.com/meetingtype/O8DgUezFNU6LjXMqftA3Cg2?anonymous&ismsaljsauthenabled&ep=mcard',
+    'rap':           'https://bookings.cloud.microsoft/bookwithme/user/967e79d8f26a4e68804ebfded6c26294@bcteam1.com/meetingtype/ltNZgRu68E65KQQeXq6whA2?anonymous&ismsaljsauthenabled&ep=mcard',
+    'iaas':          'https://bookings.cloud.microsoft/bookwithme/user/967e79d8f26a4e68804ebfded6c26294@bcteam1.com/meetingtype/3psgMpTDr02Y7fxMgX3axg2?anonymous&ismsaljsauthenabled&ep=mcard'
   };
 
-  let selectedTopicLabel = 'RAP / CardSense Live Demo (15m)';
+  let selectedTopicLabel = 'Free BC Health Check (30m)';
 
   function selectPageTopic(btn, key) {
     document.querySelectorAll('#pageTopicGrid .bk-topic-pill').forEach(b => b.classList.remove('active'));
     btn.classList.add('active');
     selectedTopicLabel = btn.textContent.trim();
-    const url = BOOKING_URLS[key] || BOOKING_URLS['rap'];
+    const url = BOOKING_URLS[key] || BOOKING_URLS['health-check'];
     const iframe = document.getElementById('booking-iframe');
     const ext = document.getElementById('direct-ms-link');
-    if (iframe && iframe.getAttribute('src') !== url) iframe.setAttribute('src', url);
+    const cta = document.getElementById('booking-cta');
+    const ctaBtn = document.getElementById('booking-cta-btn');
+    const ctaTitle = document.getElementById('booking-cta-title');
     if (ext) ext.href = url;
+    if (ctaBtn) ctaBtn.href = url;
+    if (ctaTitle) ctaTitle.textContent = 'Book ' + selectedTopicLabel;
+
+    const noEmbed = url.indexOf('bookwithme') !== -1;
+    if (noEmbed) {
+      if (iframe) iframe.style.display = 'none';
+      if (cta) cta.style.display = 'block';
+    } else {
+      if (cta) cta.style.display = 'none';
+      if (iframe) {
+        iframe.style.display = 'block';
+        if (iframe.getAttribute('src') !== url) iframe.setAttribute('src', url);
+      }
+    }
   }
 
   (function() {
     const q = new URLSearchParams(location.search).get('session');
-    if (!q) return;
-    const matchBtn = document.querySelector('#pageTopicGrid [data-key="' + q + '"]') ||
-                     (q === 'implementation' || q === 'optimization' ? document.querySelector('#pageTopicGrid [data-key="health-check"]') : null);
-    if (matchBtn) selectPageTopic(matchBtn, q);
+    const targetKey = q && BOOKING_URLS[q] ? q : (q === 'implementation' || q === 'optimization' ? 'health-check' : 'health-check');
+    const matchBtn = document.querySelector('#pageTopicGrid [data-key="' + targetKey + '"]') ||
+                     document.querySelector('#pageTopicGrid [data-key="health-check"]') ||
+                     document.querySelector('#pageTopicGrid .bk-topic-pill');
+    if (matchBtn) selectPageTopic(matchBtn, targetKey);
   })();
 
   async function submitPageFastBook(e) {
@@ -143,7 +171,10 @@
     const btn     = document.getElementById('pf-btn');
     const status  = document.getElementById('pf-status');
     btn.disabled = true; btn.textContent = 'Sending…'; status.textContent = '';
-    const message = 'Session Topic: ' + selectedTopicLabel + '\nCompany: ' + (company || 'N/A') + '\nPreferred Window: ' + win + '\nNotes: ' + (notes || 'None');
+    const message = 'Session Topic: ' + selectedTopicLabel + '
+Company: ' + (company || 'N/A') + '
+Preferred Window: ' + win + '
+Notes: ' + (notes || 'None');
     try {
       const r = await fetch('/api/contact', {
         method: 'POST',
@@ -151,7 +182,7 @@
         body: JSON.stringify({ name, email, message, website })
       });
       if (!r.ok && r.status === 400) throw new Error('Please check your name and work email.');
-      document.getElementById('page-fast-form').innerHTML = '<div style="background:#F0FDF4;border:1px solid #BBF7D0;border-radius:12px;padding:22px;text-align:center;"><div style="font-size:28px;margin-bottom:6px;">✅</div><h3 style="font-size:18px;color:#14532D;margin-bottom:6px;">Request Sent, ' + name.replace(/[<>&"\x27]/g, '') + '!</h3><p style="font-size:13.5px;color:#166534;">Taylor\x27s desk has your <strong>' + win + '</strong> request for <strong>' + selectedTopicLabel + '</strong> and will email your Teams invite shortly.</p></div>';
+      document.getElementById('page-fast-form').innerHTML = '<div style="background:#F0FDF4;border:1px solid #BBF7D0;border-radius:12px;padding:22px;text-align:center;"><div style="font-size:28px;margin-bottom:6px;">✅</div><h3 style="font-size:18px;color:#14532D;margin-bottom:6px;">Request Sent, ' + name.replace(/[<>&"']/g, '') + '!</h3><p style="font-size:13.5px;color:#166534;">Taylor's desk has your <strong>' + win + '</strong> request for <strong>' + selectedTopicLabel + '</strong> and will email your Teams invite shortly.</p></div>';
     } catch (err) {
       status.style.color = '#DC2626';
       status.textContent = err.message || 'Could not submit — please use the live calendar on the right or email sales@bcteam1.com.';
