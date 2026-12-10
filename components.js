@@ -6,8 +6,14 @@
 
 const BOOK_PAGE          = 'https://www.bcteam1.com/pages/book.html';
 const BOOK_URL           = BOOK_PAGE + '?session=rap#booking-embed';
-const MS_BOOKING_DEFAULT = 'https://outlook.office.com/book/TheBCTeam@bcteam1.com/';
-const MS_BOOKING_RAP     = 'https://outlook.office.com/book/RAPDemo@bcteam1.com/s/oJIITW3tvU6B_Uprrd6WAA2';
+// Taylor's personal Microsoft Bookings pages (these respect his Outlook calendar).
+// They cannot be shown inside an iframe, so the pop-up opens them in a new tab.
+const MS_BOOKING_DEFAULT = 'https://bookings.cloud.microsoft/bookwithme/user/967e79d8f26a4e68804ebfded6c26294@bcteam1.com/meetingtype/p4NF1CrDFESyzNCsjtj0aQ2?anonymous&ismsaljsauthenabled&ep=mcard'; // Free BC Health Check
+const MS_BOOKING_RAP     = 'https://bookings.cloud.microsoft/bookwithme/user/967e79d8f26a4e68804ebfded6c26294@bcteam1.com/meetingtype/ltNZgRu68E65KQQeXq6whA2?anonymous&ismsaljsauthenabled&ep=mcard'; // RAP demo
+const MS_BOOKING_RESCUE  = 'https://bookings.cloud.microsoft/bookwithme/user/967e79d8f26a4e68804ebfded6c26294@bcteam1.com/meetingtype/FI4PsJ3hFkSVm9cVZgQq7Q2?anonymous&ismsaljsauthenabled&ep=mcard'; // BC Rescue Audit
+function msBookingUrl(key) {
+  return key === 'rap' ? MS_BOOKING_RAP : (key === 'rescue' ? MS_BOOKING_RESCUE : MS_BOOKING_DEFAULT);
+}
 const PHONE_DISPLAY      = '+1 (226) 747-7679';
 const PHONE_TEL          = 'tel:+12267477679';
 const EMAIL              = 'bc@bcteam1.com';
@@ -305,12 +311,10 @@ function ensureGlobalBookingModal() {
       </div>
 
       <div id="v3-mpane-cal" style="display:none;">
-        <div style="border:1px solid var(--slate-200);border-radius:12px;overflow:hidden;background:#f8fafc;">
-          <iframe id="v3-ms-iframe" title="Book with Taylor McEachnie" style="width:100%;height:500px;border:none;display:block;" loading="lazy"></iframe>
-        </div>
-        <div style="text-align:center;margin-top:10px;font-size:12px;color:var(--slate-500);">
-          Calendar blocked by corporate firewall?
-          <a id="v3-ms-ext-link" href="${MS_BOOKING_RAP}" target="_blank" rel="noopener" style="color:var(--bc-blue);font-weight:700;">Open Microsoft Bookings in New Tab ↗</a>
+        <div style="border:1px solid var(--slate-200);border-radius:12px;background:#f8fafc;padding:32px 20px;text-align:center;">
+          <p style="font-weight:800;margin:0 0 6px;">Pick a time on Taylor's live calendar</p>
+          <p style="font-size:13px;color:var(--slate-500);margin:0 0 18px;">It opens in a new tab and shows only the times Taylor is free.</p>
+          <a id="v3-ms-ext-link" href="${MS_BOOKING_RAP}" target="_blank" rel="noopener" class="v3-btn v3-btn-primary">Choose a Time &rarr;</a>
         </div>
       </div>
     </div>`;
@@ -328,7 +332,7 @@ window.openBookingModal = function(topic, sessionKey) {
   const titleEl = document.getElementById('v3-modal-title');
   if (titleEl) titleEl.textContent = _currentBookingTopic;
 
-  const targetUrl = _currentBookingKey === 'rap' ? MS_BOOKING_RAP : MS_BOOKING_DEFAULT;
+  const targetUrl = msBookingUrl(_currentBookingKey);
   const extLink = document.getElementById('v3-ms-ext-link');
   if (extLink) extLink.href = targetUrl;
 
@@ -351,11 +355,8 @@ window.switchModalTab = function(tab) {
   if (pCal)  pCal.style.display  = isFast ? 'none'  : 'block';
 
   if (!isFast) {
-    const iframe = document.getElementById('v3-ms-iframe');
-    const targetUrl = _currentBookingKey === 'rap' ? MS_BOOKING_RAP : MS_BOOKING_DEFAULT;
-    if (iframe && iframe.getAttribute('src') !== targetUrl) {
-      iframe.setAttribute('src', targetUrl);
-    }
+    const extLink = document.getElementById('v3-ms-ext-link');
+    if (extLink) extLink.href = msBookingUrl(_currentBookingKey);
   }
 };
 
@@ -414,7 +415,7 @@ window.submitV3Booking = async function(e) {
       }
     }
 
-    const calUrl = _currentBookingKey === 'rap' ? MS_BOOKING_RAP : MS_BOOKING_DEFAULT;
+    const calUrl = msBookingUrl(_currentBookingKey);
     document.getElementById('v3-mpane-fast').innerHTML = `
       <div style="background:#F0FDF4;border:1px solid #BBF7D0;border-radius:14px;padding:22px;text-align:center;">
         <div style="font-size:28px;margin-bottom:6px;">✅</div>
