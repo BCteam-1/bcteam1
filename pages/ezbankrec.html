@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TMC EZBankRec for Business Central — Classic NAV Bank Rec Math + CSV Auto-Match | BC Team</title>
+  <meta name="description" content="Blends the beloved Classic Dynamics NAV Bank Rec mathematical balancing bar &amp; Spacebar checkoff with CSV/Excel statement import, Doc#+Amount auto-match, 1:N lump deposit matching &amp; APP-ID visual trace.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://www.bcteam1.com/pages/ezbankrec.html">
+  <link rel="icon" type="image/x-icon" href="/assets/favicon.ico">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png">
+
+  <meta property="og:type"        content="website">
+  <meta property="og:url"         content="https://www.bcteam1.com/pages/ezbankrec.html">
+  <meta property="og:title"       content="TMC EZBankRec for Microsoft Dynamics 365 Business Central">
+  <meta property="og:description" content="Classic NAV Statement-to-Book balancing bar + modern CSV/Excel import, prefix-stripping check auto-match, 1:N lump batch matching &amp; zero-jump bank fees.">
+  <meta property="og:image"       content="https://www.bcteam1.com/assets/og-home.jpg">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "TMC EZBankRec for Business Central",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Microsoft Dynamics 365 Business Central",
+    "description": "Blends the Classic Dynamics NAV Bank Reconciliation Worksheet and mathematical balancing bar with CSV/Excel statement import, 3-pass deterministic Document/Check No. + Amount auto-matching, 1:N group matching, zero-jump bank fee adjustments, and a 1-page CPA Audit Certificate.",
+    "offers": { "@type": "Offer", "price": "149", "priceCurrency": "USD" },
+    "provider": { "@type": "Organization", "name": "BC Team", "url": "https://www.bcteam1.com" }
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap">
+  <link rel="stylesheet" href="/style.css?v=3.1">
+  <style>
+    body.cs-page { font-family: 'Inter', sans-serif; color: var(--slate-900); }
+    body.cs-page h1, body.cs-page h2, body.cs-page h3, body.cs-page h4 { font-family: 'Plus Jakarta Sans', sans-serif; letter-spacing: -0.02em; }
+    .cs-hero { background: radial-gradient(circle at 80% 25%, rgba(68,188,52,0.18) 0%, transparent 50%), linear-gradient(155deg, #070E1A 0%, #0E1F3B 100%); color: #fff; padding: 64px 24px 56px; }
+    .cs-hero-grid { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1.06fr; gap: 40px; align-items: center; }
+    .cs-card-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 36px; }
+    .cs-feat-card { background: #fff; border: 1px solid var(--slate-200); border-radius: 14px; padding: 26px; box-shadow: 0 4px 16px rgba(15,23,42,0.04); }
+    @media (max-width: 960px) { .cs-hero-grid, .cs-card-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body class="cs-page">
+
+<div id="navbar-placeholder"></div>
+
+<main>
+  <section class="cs-hero">
+    <div class="cs-hero-grid">
+      <div>
+        <span class="v3-eyebrow" style="background:rgba(68,188,52,0.2);color:#86EFAC;">TMC EZBankRec · Object Range 73407200..73407249</span>
+        <h1 style="font-size:clamp(32px,3.8vw,46px);font-weight:800;line-height:1.1;margin-bottom:16px;">
+          The Classic NAV Bank Rec Math Controllers Miss — <span style="color:var(--bc-yellow);">Supercharged With Auto-Match.</span>
+        </h1>
+        <p style="font-size:16.5px;color:#CBD5E1;line-height:1.65;margin-bottom:24px;">
+          <strong>TMC EZBankRec</strong> blends Classic Dynamics NAV's transparent Statement-to-Book balancing bar and Spacebar checkoff with modern CSV/Excel bank feed import, prefix-stripping <code>Doc# + Amount</code> auto-matching, 2-click <code>1:N</code> lump batch matching, zero-jump bank fee posting, and bi-directional <code>APP-0001</code> traceability.
+        </p>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:18px;">
+          <button type="button" class="v3-btn v3-btn-primary v3-btn-lg" onclick="openBookingModal('15-Min TMC EZBankRec Live Sandbox Demo', 'rap')">
+            Book 15-Min Live BC Demo →
+          </button>
+          <a href="/assets/one-pagers/TMC_EZBankRec_One_Pager.pdf" target="_blank" rel="noopener" class="v3-btn v3-btn-ghost-dark v3-btn-lg">
+            📄 Download 1-Pager PDF
+          </a>
+        </div>
+        <div style="font-size:12.5px;color:#94A3B8;">
+          ✓ Posts 100% Natively to BC Posted Bank Statements (CU 370) &nbsp;·&nbsp; ✓ 1-Page CPA Audit PDF Included
+        </div>
+      </div>
+
+      <div class="bc-window">
+        <div class="bc-topbar">
+          <div class="bc-topbar-left">
+            <div class="ms-grid-icon"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+            <span>TMC EZBankRec — Hybrid Classic + Auto-Match (EZREC-DEMO-01)</span>
+          </div>
+          <span class="bc-env-badge">CLICK TO GROUP MATCH</span>
+        </div>
+        <div class="bc-body">
+          <div class="bc-kpi-row">
+            <div class="bc-cue">
+              <div class="bc-cue-label">Stmt Ending Balance</div>
+              <div class="bc-cue-val">$28,085.00</div>
+              <div class="bc-cue-delta">Outst. Stale Chk #1043: -$450</div>
+            </div>
+            <div class="bc-cue good">
+              <div class="bc-cue-label">Reconciled Book Bal.</div>
+              <div class="bc-cue-val">$27,635.00</div>
+              <div class="bc-cue-delta">Ties to BC Book ($27,635.00)</div>
+            </div>
+            <div class="bc-cue warn" id="ezb-diff-card">
+              <div class="bc-cue-label">Statement Difference</div>
+              <div class="bc-cue-val" id="ezb-diff">$5,200.00</div>
+              <div class="bc-cue-delta" id="ezb-diff-sub" style="color:#B45309;">1 lump merchant batch (1:2)</div>
+            </div>
+          </div>
+
+          <div class="bc-table-card">
+            <div class="bc-table-hdr">
+              <span>Section 1 (Imported CSV) ↔ Section 2 (Classic Checks &amp; Deposits)</span>
+              <span style="color:#107C10;">APP-ID Trace</span>
+            </div>
+            <table class="bc-mini-table">
+              <thead><tr><th>Bank Statement Line</th><th>Amount</th><th>Matched BC Ledger</th><th>Trace</th></tr></thead>
+              <tbody>
+                <tr><td><code>CHK-001042 CLEARED</code></td><td>-$840.00</td><td>Check #1042 (Prefix Stripped)</td><td><span class="status-chip chip-green">APP-0003 ✓</span></td></tr>
+                <tr><td><code>MONTHLY SERVICE FEE</code></td><td>-$25.00</td><td>Zero-Jump Fee → G/L 68400</td><td><span class="status-chip chip-green">APP-0004 ✓</span></td></tr>
+                <tr id="ezb-batch-row"><td><code>MERCHANT BATCH 884</code></td><td>+$5,200.00</td><td>2 EFTs ($2,000 + $3,200) Ticked</td><td><span class="status-chip chip-amber">1:2 Group Ready</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="bc-action-bar">
+            <span id="ezb-msg"><strong>1-to-Many Lump Batch:</strong> Bind 1 bank deposit to 2 BC customer EFTs.</span>
+            <button type="button" class="bc-sim-btn" id="ezb-btn" onclick="runEzbDemo()">⚡ Apply 1:2 Group Match ($0.00)</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="background:#fff;">
+    <div class="container">
+      <div class="section-label">Classic Dynamics NAV (Page 10101) + Modern Statement Intelligence</div>
+      <h2 class="section-title">Zero Guesswork. Crystal-Clear Audit Traceability.</h2>
+      <p class="section-sub">Built on top of standard Business Central Bank Account &amp; Check Ledgers (Codeunits 375 &amp; 370).</p>
+
+      <div class="cs-card-grid">
+        <div class="cs-feat-card">
+          <div style="font-size:28px;margin-bottom:12px;">🧮</div>
+          <h3 style="font-size:18px;margin-bottom:8px;">Classic NAV Mathematical Bar</h3>
+          <p style="font-size:14px;color:var(--slate-600);line-height:1.6;">Displays live Cleared Deposits, Cleared Checks, In-Line Adjustments, Statement Difference (<code>$0.00</code>), and CPA proof: <code>Stmt Ending + Transit - Outst. Checks = Book Balance</code>.</p>
+        </div>
+        <div class="cs-feat-card">
+          <div style="font-size:28px;margin-bottom:12px;">🎯</div>
+          <h3 style="font-size:18px;margin-bottom:8px;">3-Pass Deterministic Auto-Match</h3>
+          <p style="font-size:14px;color:var(--slate-600);line-height:1.6;">Strips check prefixes &amp; leading zeros (<code>CHK-0001042 → 1042</code>), matches unique exact amounts within <code>±5</code> days, and auto-codes monthly bank fees.</p>
+        </div>
+        <div class="cs-feat-card">
+          <div style="font-size:28px;margin-bottom:12px;">🧩</div>
+          <h3 style="font-size:18px;margin-bottom:8px;">2-Click 1:N Lump Batch Matching</h3>
+          <p style="font-size:14px;color:var(--slate-600);line-height:1.6;">Tick multiple BC customer EFT receipts in Section 2, verify live sub-selection totals in the FactBox, and bind them to 1 lump bank deposit with zero variance.</p>
+        </div>
+        <div class="cs-feat-card">
+          <div style="font-size:28px;margin-bottom:12px;">🔗</div>
+          <h3 style="font-size:18px;margin-bottom:8px;">Bi-Directional <code>APP-0001</code> Trace</h3>
+          <p style="font-size:14px;color:var(--slate-600);line-height:1.6;">Isolate any <code>APP-XXXX</code> pair side-by-side across Section 1 and Section 2 in one click — or detach an entire match cleanly with <em>Unapply Match</em>.</p>
+        </div>
+        <div class="cs-feat-card">
+          <div style="font-size:28px;margin-bottom:12px;">⚡</div>
+          <h3 style="font-size:18px;margin-bottom:8px;">Zero-Jump Bank Fee Adjustments</h3>
+          <p style="font-size:14px;color:var(--slate-600);line-height:1.6;">Never exit to a General Journal for a $25 wire or service fee again. Keyword rules assign the balancing G/L right on the statement row and post automatically at close.</p>
+        </div>
+        <div class="cs-feat-card">
+          <div style="font-size:28px;margin-bottom:12px;">📜</div>
+          <h3 style="font-size:18px;margin-bottom:8px;">60+ Day Stale Checks &amp; CPA PDF</h3>
+          <p style="font-size:14px;color:var(--slate-600);line-height:1.6;">FactBox ages uncleared checks (<code>0-30 / 31-60 / 60+ Days</code>) for void/escheatment review and prints a 1-page CPA Reconciliation Audit Certificate PDF.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-light" id="pricing">
+    <div class="container text-center">
+      <div class="section-label">Transparent Monthly Pricing</div>
+      <h2 class="section-title">Reconcile Every Bank Account in 15 Minutes Flat.</h2>
+      <p class="section-sub">Pair with TMC CreditCard Pro in the $349/mo Treasury Bundle to automate every bank and card account in BC.</p>
+
+      <div class="pricing-grid" style="grid-template-columns:repeat(auto-fit,minmax(290px,1fr));max-width:1080px;margin:0 auto;">
+        <div class="pricing-card">
+          <div class="pricing-label">Starter</div>
+          <div class="pricing-price"><span>$</span>149<sub>/mo</sub></div>
+          <p class="pricing-desc">Up to 3 Operating Bank Accounts with CSV/Excel import, 3-Pass Auto-Match &amp; Classic Balancing Bar.</p>
+          <ul class="pricing-features">
+            <li>Up to 3 Operating Bank Accounts</li>
+            <li>5 North American Bank CSV/Excel Presets</li>
+            <li>3-Pass Auto-Match &amp; Spacebar Checkoff</li>
+            <li>1-Page CPA Audit Certificate Report</li>
+          </ul>
+          <button type="button" class="v3-btn v3-btn-primary" style="width:100%;" onclick="openBookingModal('TMC EZBankRec Starter ($149/mo) Trial', 'rap')">Start 30-Day Free Trial →</button>
+        </div>
+
+        <div class="pricing-card featured">
+          <div class="pricing-badge">Best Value Bundle</div>
+          <div class="pricing-label">Treasury Bundle (Bank + Cards)</div>
+          <div class="pricing-price"><span>$</span>349<sub>/mo</sub></div>
+          <p class="pricing-desc">Includes BOTH TMC EZBankRec Unlimited Pro ($249) + TMC CreditCard Pro Unlimited ($299) — save $199/mo.</p>
+          <ul class="pricing-features">
+            <li><strong>Unlimited Bank Accounts &amp; Corporate Cards</strong></li>
+            <li>1:N Lump Deposit Group Matching &amp; Zero-Jump Fees</li>
+            <li>Native <code>Credit Card</code> Subledger &amp; Multi-Job Splits</li>
+            <li>Priority Month-End Close Support</li>
+          </ul>
+          <button type="button" class="v3-btn v3-btn-primary" style="width:100%;" onclick="openBookingModal('Treasury Bundle: EZBankRec + CreditCard Pro ($349/mo)', 'rap')">Lock $349/mo Treasury Bundle →</button>
+        </div>
+
+        <div class="pricing-card">
+          <div class="pricing-label">Unlimited Pro</div>
+          <div class="pricing-price"><span>$</span>249<sub>/mo</sub></div>
+          <p class="pricing-desc">Unlimited Bank Accounts across multi-currency &amp; multi-company Business Central tenants.</p>
+          <ul class="pricing-features">
+            <li>Unlimited Operating &amp; Payroll Bank Accounts</li>
+            <li>1-to-Many Lump Merchant Batch Matching</li>
+            <li>Zero-Jump In-Line Bank Fee &amp; Interest Rules</li>
+            <li>60+ Day Stale Check Escheatment Monitor</li>
+          </ul>
+          <button type="button" class="v3-btn v3-btn-secondary" style="width:100%;" onclick="openBookingModal('TMC EZBankRec Pro ($249/mo) Live Demo', 'rap')">Book 15-Min Live Demo →</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div id="footer-placeholder"></div>
+<script src="/components.js?v=3.1"></script>
+<script>
+  renderNavbar('ezbankrec');
+  renderFooter();
+  function runEzbDemo() {
+    document.getElementById('ezb-diff').textContent = '$0.00 ✓';
+    document.getElementById('ezb-diff-sub').textContent = 'Balanced — Ready to Post (CU 370)';
+    document.getElementById('ezb-diff-sub').style.color = '#107C10';
+    document.getElementById('ezb-diff-card').classList.remove('warn');
+    document.getElementById('ezb-diff-card').classList.add('good');
+    document.getElementById('ezb-batch-row').innerHTML = '<td><code>MERCHANT BATCH 884</code></td><td>+$5,200.00</td><td>PMT-201 ($2k) + PMT-202 ($3.2k)</td><td><span class="status-chip chip-green">APP-0005 ✓</span></td>';
+    document.getElementById('ezb-msg').innerHTML = '<strong>✓ $0.00 Difference Locked!</strong> Classic Statement-to-Book balanced &amp; CPA Audit PDF ready.';
+    document.getElementById('ezb-btn').textContent = '✓ Balanced ($0.00)';
+  }
+</script>
+</body>
+</html>

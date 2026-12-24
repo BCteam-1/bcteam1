@@ -77,6 +77,21 @@
       "permanent": false
     },
     {
+      "source": "/ezbankrec",
+      "destination": "/pages/ezbankrec.html",
+      "permanent": false
+    },
+    {
+      "source": "/ezprepay",
+      "destination": "/pages/ezprepay.html",
+      "permanent": false
+    },
+    {
+      "source": "/creditcard-pro",
+      "destination": "/pages/creditcard-pro.html",
+      "permanent": false
+    },
+    {
       "source": "/fieldops",
       "destination": "/pages/fieldops.html",
       "permanent": false

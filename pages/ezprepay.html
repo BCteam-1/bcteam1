@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TMC EZPrePay for Business Central — Flexible PO &amp; Sales Deposits, Partial Credit Memos &amp; Milestones | BC Team</title>
+  <meta name="description" content="End Business Central's Prepayment Freeze on Purchase Orders and Sales Orders. Bill or credit exact $ or % deposits on selected lines, edit live prepaid orders, run 30/40/30 milestones &amp; block unpaid shipments.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://www.bcteam1.com/pages/ezprepay.html">
+  <link rel="icon" type="image/x-icon" href="/assets/favicon.ico">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png">
+
+  <meta property="og:type"        content="website">
+  <meta property="og:url"         content="https://www.bcteam1.com/pages/ezprepay.html">
+  <meta property="og:title"       content="TMC EZPrePay for Microsoft Dynamics 365 Business Central">
+  <meta property="og:description" content="Flexible $, % or selected-line deposits across Purchase &amp; Sales Orders, partial prepayment credit memos, live order unlocking &amp; 30/40/30 milestone schedules.">
+  <meta property="og:image"       content="https://www.bcteam1.com/assets/og-home.jpg">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "TMC EZPrePay for Business Central",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Microsoft Dynamics 365 Business Central",
+    "description": "Symmetric Purchase Order (AP) and Sales Order (AR) prepayment management in Business Central: dollar, percentage, or selected-line deposits, partial prepayment credit memos, live order editing, 30/40/30 milestone schedules, and shipment unpaid-deposit gating.",
+    "offers": { "@type": "Offer", "price": "149", "priceCurrency": "USD" },
+    "provider": { "@type": "Organization", "name": "BC Team", "url": "https://www.bcteam1.com" }
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap">
+  <link rel="stylesheet" href="/style.css?v=3.1">
+  <style>
+    body.cs-page { font-family: 'Inter', sans-serif; color: var(--slate-900); }
+    body.cs-page h1, body.cs-page h2, body.cs-page h3, body.cs-page h4 { font-family: 'Plus Jakarta Sans', sans-serif; letter-spacing: -0.02em; }
+    .cs-hero { background: radial-gradient(circle at 80% 25%, rgba(236,84,52,0.18) 0%, transparent 50%), linear-gradient(155deg, #070E1A 0%, #0E1F3B 100%); color: #fff; padding: 64px 24px 56px; }
+    .cs-hero-grid { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1.06fr; gap: 40px; align-items: center; }
+    .cs-card-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 36px; }
+    .cs-feat-card { background: #fff; border: 1px solid var(--slate-200); border-radius: 14px; padding: 26px; box-shadow: 0 4px 16px rgba(15,23,42,0.04); }
+    @media (max-width: 960px) { .cs-hero-grid, .cs-card-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body class="cs-page">
+
+<div id="navbar-placeholder"></div>
+
+<main>
+  <section class="cs-hero">
+    <div class="cs-hero-grid">
+      <div>
+        <span class="v3-eyebrow" style="background:rgba(236,84,52,0.2);color:#FCA5A5;">TMC EZPrePay · Object Range 73407150..73407199</span>
+        <h1 style="font-size:clamp(32px,3.8vw,46px);font-weight:800;line-height:1.1;margin-bottom:16px;">
+          End Business Central's <span style="color:var(--bc-yellow);">"Prepayment Freeze"</span> on POs &amp; Sales Orders.
+        </h1>
+        <p style="font-size:16.5px;color:#CBD5E1;line-height:1.65;margin-bottom:24px;">
+          In standard BC, posting a vendor or customer deposit locks your entire order, blocks partial deposit credit memos, and lets warehouses ship before cash clears. <strong>TMC EZPrePay</strong> unlocks flexible <code>$</code>, <code>%</code>, and selected-line deposits, live order edits, <code>30/40/30</code> schedules, and shipment gating.
+        </p>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:18px;">
+          <button type="button" class="v3-btn v3-btn-primary v3-btn-lg" onclick="openBookingModal('15-Min TMC EZPrePay Live Sandbox Demo', 'rap')">
+            Book 15-Min Live BC Demo →
+          </button>
+          <a href="/assets/one-pagers/TMC_EZPrePay_One_Pager.pdf" target="_blank" rel="noopener" class="v3-btn v3-btn-ghost-dark v3-btn-lg">
+            📄 Download 1-Pager PDF
+          </a>
+        </div>
+        <div style="font-size:12.5px;color:#94A3B8;">
+          ✓ Full AP (Purchase) + AR (Sales) Symmetry &nbsp;·&nbsp; ✓ Zero Base-Table Forks &nbsp;·&nbsp; ✓ 1-Click Demo Seeder
+        </div>
+      </div>
+
+      <div class="bc-window">
+        <div class="bc-topbar">
+          <div class="bc-topbar-left">
+            <div class="ms-grid-icon"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+            <span>TMC EZPrePay — Milestone &amp; Live Order Cockpit</span>
+          </div>
+          <span class="bc-env-badge">INTERACTIVE SANDBOX</span>
+        </div>
+        <div class="bc-body">
+          <div class="bc-kpi-row">
+            <div class="bc-cue good">
+              <div class="bc-cue-label">SO-104280 Order Total</div>
+              <div class="bc-cue-val" id="ezp-tot">$80,000.00</div>
+              <div class="bc-cue-delta">Lines unlocked post-deposit</div>
+            </div>
+            <div class="bc-cue">
+              <div class="bc-cue-label">Deposits Invoiced / Paid</div>
+              <div class="bc-cue-val" id="ezp-inv">$24,000 / $24,000</div>
+              <div class="bc-cue-delta" id="ezp-paid-sub">Tranche 1 (30%) Collected ✓</div>
+            </div>
+            <div class="bc-cue warn" id="ezp-gate-card">
+              <div class="bc-cue-label">Tranche 2 (40% Fab)</div>
+              <div class="bc-cue-val" id="ezp-t2">$32,000 Due</div>
+              <div class="bc-cue-delta" id="ezp-t2-sub" style="color:#B45309;">Shipment Gate: Active</div>
+            </div>
+          </div>
+
+          <div class="bc-table-card">
+            <div class="bc-table-hdr">
+              <span>30% / 40% / 30% Milestone Deposit Schedule (AP &amp; AR)</span>
+              <span style="color:#0078D4;">Codeunits 442 / 444 Native</span>
+            </div>
+            <table class="bc-mini-table">
+              <thead><tr><th>Tranche</th><th>Rule</th><th>Deposit Amt</th><th>Ledger Status</th></tr></thead>
+              <tbody>
+                <tr><td><strong>1. Order Signing</strong></td><td>30% All Lines</td><td>$24,000.00</td><td><span class="status-chip chip-green">Paid in AR ✓</span></td></tr>
+                <tr id="ezp-row2"><td><strong>2. Fabrication Start</strong></td><td>$32,000 Exact $</td><td>$32,000.00</td><td><span class="status-chip chip-amber">Ready to Bill</span></td></tr>
+                <tr><td><strong>3. Pre-Shipment</strong></td><td>30% Balance</td><td>$24,000.00</td><td><span class="status-chip chip-blue">Scheduled</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="bc-action-bar">
+            <span id="ezp-msg"><strong>1-Click Tranche Billing:</strong> Spread exact $32,000 deposit with $0.00 penny drift.</span>
+            <button type="button" class="bc-sim-btn" id="ezp-btn" onclick="runEzpDemo()">⚡ Issue $32,000 Deposit Invoice</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="background:#fff;">
+    <div class="container">
+      <div class="section-label">Built for Equipment, Manufacturing, Wholesale &amp; Construction</div>
+      <h2 class="section-title">Everything Microsoft Left Out of Business Central Prepayments.</h2>
+      <p class="section-sub">Symmetric controls across both Vendor Purchase Orders (AP) and Customer Sales Orders (AR).</p>
+
+      <div class="cs-card-grid">
+        <div class="cs-feat-card">
+          <div style="font-size:28px;margin-bottom:12px;">💵</div>
+          <h3 style="font-size:18px;margin-bottom:8px;">Exact Dollar, % or Selected Lines</h3>
+          <p style="font-size:14px;color:var(--slate-600);line-height:1.6;">Bill a negotiated flat <code>$15,000.00</code> deposit or percentage across the whole order or ticked long-lead lines only — absorbing penny rounding automatically.</p>
+        </div>
+        <div class="cs-feat-card">
+          <div style="font-size:28px;margin-bottom:12px;">🔓</div>
+          <h3 style="font-size:18px;margin-bottom:8px;">Live Prepaid Order Unlocking</h3>
+          <p style="font-size:14px;color:var(--slate-600);line-height:1.6;">Edit Unit Cost, Unit Price, Quantity, and Prepayment % on open lines after deposits post (while protecting 100%-received/shipped lines) with a 1-click Difference Banner.</p>
+        </div>
+        <div class="cs-feat-card">
+          <div style="font-size:28px;margin-bottom:12px;">↩️</div>
+          <h3 style="font-size:18px;margin-bottom:8px;">Partial Prepayment Credit Memos</h3>
+          <p style="font-size:14px;color:var(--slate-600);line-height:1.6;">Credit a partial dollar amount, %, selected lines, or pick a <strong>specific posted Prepayment Invoice</strong> with automatic AP/AR ledger application in one rollback-safe transaction.</p>
+        </div>
+        <div class="cs-feat-card">
+          <div style="font-size:28px;margin-bottom:12px;">📅</div>
+          <h3 style="font-size:18px;margin-bottom:8px;">30/40/30 Milestone Schedules</h3>
+          <p style="font-size:14px;color:var(--slate-600);line-height:1.6;">Generate multi-tranche deposit schedules per PO or SO, invoice each milestone in 1 click, and track live Paid/Collected cash directly from AP &amp; AR ledgers.</p>
+        </div>
+        <div class="cs-feat-card">
+          <div style="font-size:28px;margin-bottom:12px;">🛑</div>
+          <h3 style="font-size:18px;margin-bottom:8px;">Unpaid-Deposit Shipment Gate</h3>
+          <p style="font-size:14px;color:var(--slate-600);line-height:1.6;">Configurable <code>Allow / Warn / Block</code> gatekeeper on <code>Sales-Post</code> prevents warehouses from shipping custom orders before invoiced deposits are actually collected.</p>
+        </div>
+        <div class="cs-feat-card">
+          <div style="font-size:28px;margin-bottom:12px;">🧭</div>
+          <h3 style="font-size:18px;margin-bottom:8px;">1-Click Drift Repair &amp; CFO Cockpit</h3>
+          <p style="font-size:14px;color:var(--slate-600);line-height:1.6;">Includes <em>Reset Prepayment to Invoiced</em>, <em>Change Prepaid Order</em>, live Order FactBoxes, and a central <strong>TMC Open Prepayments Cockpit</strong>.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-light" id="pricing">
+    <div class="container text-center">
+      <div class="section-label">Simple Flat-Rate Pricing</div>
+      <h2 class="section-title">Unlimited BC Users. Both AP &amp; AR Prepayments Included.</h2>
+      <p class="section-sub">Include in a 2+ app BC Team bundle and save 15% automatically.</p>
+
+      <div class="pricing-grid">
+        <div class="pricing-card">
+          <div class="pricing-label">Starter (AP + AR Core)</div>
+          <div class="pricing-price"><span>$</span>149<sub>/mo</sub></div>
+          <p class="pricing-desc">Full flexible prepayment invoicing, partial deposit credit memos, and live order unlocking across POs &amp; SOs.</p>
+          <ul class="pricing-features">
+            <li>Purchase Orders (AP) + Sales Orders (AR)</li>
+            <li>Dollar, Percentage &amp; Selected-Line Deposits</li>
+            <li>Partial Prepayment Credit Memos + Auto-Apply</li>
+            <li>Live Prepaid Order Editing &amp; 1-Click Drift Repair</li>
+          </ul>
+          <button type="button" class="v3-btn v3-btn-primary" style="width:100%;" onclick="openBookingModal('TMC EZPrePay Starter ($149/mo) Trial', 'rap')">Start 30-Day Free Trial →</button>
+        </div>
+
+        <div class="pricing-card featured">
+          <div class="pricing-badge">Recommended</div>
+          <div class="pricing-label">Professional</div>
+          <div class="pricing-price"><span>$</span>249<sub>/mo</sub></div>
+          <p class="pricing-desc">Adds multi-tranche milestone schedules, warehouse shipment unpaid-deposit gating &amp; CFO cockpit.</p>
+          <ul class="pricing-features">
+            <li><strong>Everything in EZPrePay Starter</strong></li>
+            <li>30/40/30 &amp; Custom Milestone Deposit Schedules</li>
+            <li>Sales Shipment Unpaid-Deposit Gatekeeper</li>
+            <li>Central CFO Open Prepayments Cockpit &amp; Cues</li>
+          </ul>
+          <button type="button" class="v3-btn v3-btn-primary" style="width:100%;" onclick="openBookingModal('TMC EZPrePay Pro ($249/mo) Live Demo', 'rap')">Book 15-Min Live Demo →</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div id="footer-placeholder"></div>
+<script src="/components.js?v=3.1"></script>
+<script>
+  renderNavbar('ezprepay');
+  renderFooter();
+  function runEzpDemo() {
+    document.getElementById('ezp-inv').textContent = '$56,000 / $24,000';
+    document.getElementById('ezp-t2').textContent = 'Posted ✓';
+    document.getElementById('ezp-t2-sub').textContent = 'Awaiting AR Cash Receipt';
+    document.getElementById('ezp-t2-sub').style.color = '#107C10';
+    document.getElementById('ezp-gate-card').classList.remove('warn');
+    document.getElementById('ezp-gate-card').classList.add('good');
+    document.getElementById('ezp-row2').innerHTML = '<td><strong>2. Fabrication Start</strong></td><td>$32,000 Exact $</td><td>$32,000.00</td><td><span class="status-chip chip-green">Invoiced (PI-1089) ✓</span></td>';
+    document.getElementById('ezp-msg').innerHTML = '<strong>✓ Tranche 2 Posted ($32,000.00)!</strong> Order lines remain editable &amp; Shipment Gate protects warehouse.';
+    document.getElementById('ezp-btn').textContent = '✓ Deposit Invoiced';
+  }
+</script>
+</body>
+</html>

@@ -49,7 +49,7 @@ function renderNavbar(activePage) {
   // Hide legacy alert banner so v3 mega-navbar stays single-bar sticky at top: 0
   document.querySelectorAll('.bc-alert-banner').forEach(el => { el.style.display = 'none'; });
 
-  const isApps = activePage === 'rap' || activePage === 'cardsense' || activePage === 'apps';
+  const isApps = ['rap', 'cardsense', 'apps', 'creditcard-pro', 'ezprepay', 'ezbankrec'].includes(activePage);
   const isIaaS = activePage === 'iaas';
   const isServices = activePage === 'services';
 
@@ -75,9 +75,17 @@ function renderNavbar(activePage) {
                   <div class="v3-mega-top"><span>RAP — Autonomous AR</span><span class="v3-mega-price">$539/mo</span></div>
                   <div class="v3-mega-desc">Automated AR statements, aging escalations &amp; 90-day cashflow predictor inside BC.</div>
                 </a>
-                <a href="/pages/cardsense.html" class="v3-mega-item">
-                  <div class="v3-mega-top"><span>CardSense &amp; EZ Bank Rec</span><span class="v3-mega-price">$149/mo</span></div>
-                  <div class="v3-mega-desc">Polarity-inverted corporate cards, 4-tier auto-GL coding &amp; classic zero-variance bank rec.</div>
+                <a href="/pages/creditcard-pro.html" class="v3-mega-item">
+                  <div class="v3-mega-top"><span>TMC CreditCard Pro</span><span class="v3-mega-price">$149/mo</span></div>
+                  <div class="v3-mega-desc">Native Credit Card Account Type, positive Balance Owed, 4-tier auto-GL coding &amp; Multi-Job splits.</div>
+                </a>
+                <a href="/pages/ezbankrec.html" class="v3-mega-item">
+                  <div class="v3-mega-top"><span>TMC EZBankRec</span><span class="v3-mega-price">$149/mo</span></div>
+                  <div class="v3-mega-desc">Classic NAV balancing bar &amp; Spacebar checkoff + CSV/Excel Doc#+Amount auto-match &amp; APP-ID trace.</div>
+                </a>
+                <a href="/pages/ezprepay.html" class="v3-mega-item">
+                  <div class="v3-mega-top"><span>TMC EZPrePay (PO &amp; SO)</span><span class="v3-mega-price">$149/mo</span></div>
+                  <div class="v3-mega-desc">Flexible $, % or selected-line deposits, partial credit memos, live order edits &amp; 30/40/30 milestones.</div>
                 </a>
                 <a href="/pages/cardsense.html#agent-docs" class="v3-mega-item">
                   <div class="v3-mega-top"><span>TMC Agent Docs (AI AP)</span><span class="v3-mega-price">$249/mo</span></div>
@@ -143,7 +151,9 @@ function renderNavbar(activePage) {
 
       <div class="v3-mobile-drawer" id="mobile-nav" aria-hidden="true">
         <a href="/pages/rap.html"><span>RAP — Autonomous AR</span><span class="v3-mega-price">$539/mo</span></a>
-        <a href="/pages/cardsense.html"><span>CardSense &amp; EZ Bank Rec</span><span class="v3-mega-price">$149/mo</span></a>
+        <a href="/pages/creditcard-pro.html"><span>TMC CreditCard Pro</span><span class="v3-mega-price">$149/mo</span></a>
+        <a href="/pages/ezbankrec.html"><span>TMC EZBankRec (Classic + Auto)</span><span class="v3-mega-price">$149/mo</span></a>
+        <a href="/pages/ezprepay.html"><span>TMC EZPrePay (PO &amp; SO Deposits)</span><span class="v3-mega-price">$149/mo</span></a>
         <a href="/pages/cardsense.html#agent-docs"><span>TMC Agent Docs &amp; DMS</span><span class="v3-mega-price">$199+/mo</span></a>
         <a href="/pages/iaas.html"><span>IaaS — Subscription BC Implementation</span><span class="v3-pill-new">$2.5k/mo</span></a>
         <a href="/pages/bc-rescue-audit.html"><span>48-Hr BC Foundation Audit</span><span class="v3-mega-price">$2,997</span></a>
@@ -215,7 +225,9 @@ function renderFooter() {
           <h4>Native BC Apps</h4>
           <ul>
             <li><a href="/pages/rap.html">RAP — Autonomous AR ($539/mo)</a></li>
-            <li><a href="/pages/cardsense.html">CardSense &amp; EZ Bank Rec ($149/mo)</a></li>
+            <li><a href="/pages/creditcard-pro.html">TMC CreditCard Pro ($149/mo)</a></li>
+            <li><a href="/pages/ezbankrec.html">TMC EZBankRec ($149/mo)</a></li>
+            <li><a href="/pages/ezprepay.html">TMC EZPrePay — AP &amp; AR ($149/mo)</a></li>
             <li><a href="/pages/cardsense.html#agent-docs">TMC Agent Docs — AI AP ($249/mo)</a></li>
             <li><a href="/pages/cardsense.html#tmc-dms">TMC DMS — SharePoint ($199/mo)</a></li>
           </ul>
@@ -459,17 +471,41 @@ window.submitV3Booking = async function(e) {
       modalTopic: '48-Hr BC Foundation Audit Triage'
     };
 
-    if (/bank rec|reconcil|credit card|check ledger|statement import|cash receipt/.test(pageText)) {
+    if (/credit card|corporate card|amex|visa|expense report/.test(pageText)) {
       cfg = {
         magnet: 'cardsense',
-        badge: '💳 Native BC Extension · Built for Bank & Card Rec',
+        badge: '💳 TMC CreditCard Pro · Native BC Credit Card Subledger',
         price: '$149/mo · 1-Day Install',
-        headline: 'Tired of fighting Business Central Bank Rec & negative credit card balances?',
-        body: 'CardSense & EZ Bank Rec restores classic zero-variance worksheet matching, strips check prefixes automatically, and auto-codes corporate cards. Grab our Month-End Close Checklist below:',
+        headline: 'Still treating corporate credit cards as negative Bank Accounts in BC?',
+        body: 'TMC CreditCard Pro adds Credit Card directly to BC Account Type dropdowns with positive Balance Owed, 4-tier auto-GL coding, and Multi-Job splits. Grab the Month-End Close Checklist:',
         ctaBtn: 'Send Me the Close Checklist →',
-        productLink: '/pages/cardsense.html',
-        productLabel: 'Explore CardSense & EZ Bank Rec ($149/mo) →',
-        modalTopic: '15-Min CardSense & EZ Bank Rec Live Demo'
+        productLink: '/pages/creditcard-pro.html',
+        productLabel: 'Explore TMC CreditCard Pro ($149/mo) →',
+        modalTopic: '15-Min TMC CreditCard Pro Live Demo'
+      };
+    } else if (/bank rec|reconcil|check ledger|statement import|cash receipt/.test(pageText)) {
+      cfg = {
+        magnet: 'cardsense',
+        badge: '🧮 TMC EZBankRec · Classic NAV Math + CSV Auto-Match',
+        price: '$149/mo · 1-Day Install',
+        headline: 'Miss Classic Dynamics NAV Bank Rec clarity inside modern Business Central?',
+        body: 'TMC EZBankRec blends the Classic Statement-to-Book balancing bar and Spacebar checkoff with CSV/Excel auto-match, 1:N lump batch matching, and APP-ID traceability:',
+        ctaBtn: 'Send Me the Close Checklist →',
+        productLink: '/pages/ezbankrec.html',
+        productLabel: 'Explore TMC EZBankRec ($149/mo) →',
+        modalTopic: '15-Min TMC EZBankRec Live Demo'
+      };
+    } else if (/prepay|deposit|milestone|purchase order/.test(pageText)) {
+      cfg = {
+        magnet: 'bc-optimization',
+        badge: '🔓 TMC EZPrePay · Flexible PO & Sales Order Deposits',
+        price: '$149/mo · AP + AR Included',
+        headline: 'Tired of Business Central freezing orders the moment a deposit posts?',
+        body: 'TMC EZPrePay unlocks exact $, %, and selected-line prepayments, partial deposit credit memos, live order edits, 30/40/30 schedules, and unpaid-shipment gating:',
+        ctaBtn: 'Email Me the BC Checklist →',
+        productLink: '/pages/ezprepay.html',
+        productLabel: 'Explore TMC EZPrePay ($149/mo) →',
+        modalTopic: '15-Min TMC EZPrePay Live Demo'
       };
     } else if (/receivable|\bar\b|\bdso\b|collections|reminder|overdue|cash flow|statement/.test(pageText)) {
       cfg = {

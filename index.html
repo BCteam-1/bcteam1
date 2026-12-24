@@ -212,7 +212,7 @@
 
           <div class="v3-hero-pills">
             <a href="/pages/rap.html" class="v3-proof-pill"><span class="dot">✓</span><div><strong>RAP ($539/mo):</strong> Autonomous AR statements + 90-day cashflow forecast</div></a>
-            <a href="/pages/cardsense.html" class="v3-proof-pill"><span class="dot">✓</span><div><strong>CardSense ($149/mo):</strong> Auto-coded corporate cards + 15-min EZ Bank Rec</div></a>
+            <a href="/pages/creditcard-pro.html" class="v3-proof-pill"><span class="dot">✓</span><div><strong>CreditCard Pro &amp; EZBankRec ($149/mo):</strong> Auto-coded cards + Classic NAV rec</div></a>
             <a href="/pages/iaas.html" class="v3-proof-pill"><span class="dot">✓</span><div><strong>IaaS ($2,500/mo):</strong> Turn a $100k ERP gamble into a predictable monthly plan</div></a>
             <a href="/pages/bc-rescue-audit.html" class="v3-proof-pill"><span class="dot">✓</span><div><strong>$2,997 Diagnostic:</strong> 48-hr COA, Dimension &amp; Subledger health readout</div></a>
           </div>
@@ -363,25 +363,69 @@
           </div>
         </div>
 
-        <div class="app-card selected" id="card-cs">
+        <div class="app-card selected" id="card-ccpro">
           <div>
             <div class="app-card-top">
-              <span class="app-badge badge-early">★ Early Adopter Lock-In</span>
-              <div><div class="app-price-num">$149<span style="font-size:13px;font-weight:600;color:#64748B;">/mo</span></div><div class="app-price-sub">Starter (up to 10 cards) · Pro Unlimited $299/mo</div></div>
+              <span class="app-badge badge-live">● Live in Sandbox · TMC</span>
+              <div><div class="app-price-num">$149<span style="font-size:13px;font-weight:600;color:#64748B;">/mo</span></div><div class="app-price-sub">Starter (5 cards) · Pro Unlimited $299/mo</div></div>
             </div>
-            <h3>CardSense &amp; EZ Bank Rec</h3>
-            <div class="app-hook">"Turn a 2-day credit card &amp; bank rec nightmare into 15 minutes."</div>
-            <p class="app-desc">Fixes native BC's backwards negative-asset credit card math and rigid bank reconciliation screen.</p>
+            <h3>TMC CreditCard Pro</h3>
+            <div class="app-hook">"Native Credit Card Account Type, 4-tier auto-coding &amp; Multi-Job splits."</div>
+            <p class="app-desc">Eliminates BC's negative-bank-account workaround with a true Credit Card subledger and CSV/Excel importer.</p>
             <ul class="app-features">
-              <li>Polarity inversion shows true Card Balance Owed &amp; Available Credit</li>
-              <li>4-Tier Auto G/L &amp; Dimension engine (Wildcards + History + MCC + Employee)</li>
-              <li><strong>Classic NAV Worksheet + Auto Doc#/Amount Match</strong> with $0.00 variance cockpit</li>
-              <li>Bi-directional Application Trace (<code class="mono">APP-0001</code>) &amp; 1-click Unapply</li>
+              <li>Adds <strong>Credit Card</strong> directly to BC <code class="mono">Account Type</code> dropdowns</li>
+              <li>Polarity-inverted positive Balance Owed, Available Credit &amp; Utilization %</li>
+              <li>4-Tier Keyword + Ledger Memory auto-coding &amp; 1-click rule learning</li>
+              <li>Direct <strong>Job Ledger Costing</strong>, Multi-Job splits &amp; 1-Click Pay Card Bill</li>
             </ul>
           </div>
           <div class="app-card-footer">
-            <label class="stack-toggle-label"><input type="checkbox" checked onchange="updateStack()" data-price="149" data-hrs="12" data-name="CardSense"> Include in My BC Stack</label>
-            <a href="/pages/cardsense.html" class="v3-btn v3-btn-secondary v3-btn-sm">See CardSense →</a>
+            <label class="stack-toggle-label"><input type="checkbox" checked onchange="updateStack()" data-price="149" data-hrs="12" data-name="CreditCard Pro"> Include in My BC Stack</label>
+            <a href="/pages/creditcard-pro.html" class="v3-btn v3-btn-secondary v3-btn-sm">CreditCard Pro →</a>
+          </div>
+        </div>
+
+        <div class="app-card" id="card-ezbankrec">
+          <div>
+            <div class="app-card-top">
+              <span class="app-badge badge-live">● Classic NAV + Auto-Match</span>
+              <div><div class="app-price-num">$149<span style="font-size:13px;font-weight:600;color:#64748B;">/mo</span></div><div class="app-price-sub">Starter · Pro $249/mo · $349/mo w/ CC Pro</div></div>
+            </div>
+            <h3>TMC EZBankRec</h3>
+            <div class="app-hook">"Classic Dynamics NAV balancing bar + modern CSV auto-match."</div>
+            <p class="app-desc">Blends Classic NAV's transparent Statement-to-Book math and Spacebar checkoff with 3-pass statement matching.</p>
+            <ul class="app-features">
+              <li>Classic formula: <code class="mono">Stmt Ending + Transit - Outst. Checks = Book</code></li>
+              <li>Strips check prefixes (<code class="mono">CHK-0001042 → 1042</code>) &amp; binds <strong>1:N lump deposits</strong></li>
+              <li>Bi-directional <code class="mono">APP-0001</code> visual trace + Zero-Jump inline bank fees</li>
+              <li>60+ day stale check monitor &amp; 1-page CPA Audit Certificate PDF</li>
+            </ul>
+          </div>
+          <div class="app-card-footer">
+            <label class="stack-toggle-label"><input type="checkbox" onchange="updateStack()" data-price="149" data-hrs="10" data-name="EZBankRec"> Include in My BC Stack</label>
+            <a href="/pages/ezbankrec.html" class="v3-btn v3-btn-secondary v3-btn-sm">See EZBankRec →</a>
+          </div>
+        </div>
+
+        <div class="app-card" id="card-ezprepay">
+          <div>
+            <div class="app-card-top">
+              <span class="app-badge badge-early">★ AP + AR Symmetry</span>
+              <div><div class="app-price-num">$149<span style="font-size:13px;font-weight:600;color:#64748B;">/mo</span></div><div class="app-price-sub">Starter (PO + SO) · Pro Milestones $249/mo</div></div>
+            </div>
+            <h3>TMC EZPrePay — Flexible Deposits</h3>
+            <div class="app-hook">"End Business Central's Prepayment Freeze on POs &amp; Sales Orders."</div>
+            <p class="app-desc">Unlocks exact dollar, %, and selected-line deposits, partial credit memos, and live order editing post-deposit.</p>
+            <ul class="app-features">
+              <li>Works symmetrically on <strong>Purchase Orders (AP) &amp; Sales Orders (AR)</strong></li>
+              <li>Bill or credit exact <code class="mono">$</code>, <code class="mono">%</code>, ticked lines, or a specific deposit invoice</li>
+              <li>Edit open line costs, prices &amp; quantities after deposits are posted</li>
+              <li><strong>30/40/30 Milestone Schedules</strong> &amp; Unpaid-Deposit Shipment Gate</li>
+            </ul>
+          </div>
+          <div class="app-card-footer">
+            <label class="stack-toggle-label"><input type="checkbox" onchange="updateStack()" data-price="149" data-hrs="9" data-name="EZPrePay"> Include in My BC Stack</label>
+            <a href="/pages/ezprepay.html" class="v3-btn v3-btn-secondary v3-btn-sm">See EZPrePay →</a>
           </div>
         </div>
 
